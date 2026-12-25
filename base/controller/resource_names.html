@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Метод names() в ресурсных маршрутах</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: метод names() в роутах</h1>
+            <p class="lead">Переименование маршрутов ресурсного контроллера без изменения URL.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Зачем нужен names() -->
+        <section class="card" id="names-intro">
+            <h2>1. Зачем нужен метод names()</h2>
+            <ul>
+                <li>Позволяет задать свои имена маршрутам, соответствующие структуре проекта.</li>
+                <li>Изменяет <strong>только названия маршрутов</strong>, а не их URL.</li>
+                <li>Особенно удобно для админ-панели.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Имена по умолчанию -->
+        <section class="card" id="default-names">
+            <h2>2. Имена по умолчанию</h2>
+            <p>Для обычного ресурсного маршрута:</p>
+
+            <pre><code class="language-php">Route::resource('recipes', RecipeController::class);</code></pre>
+
+            <p>Laravel автоматически создаёт следующие имена маршрутов:</p>
+            <pre><code class="language-text">recipes.index
+recipes.create
+recipes.store
+recipes.show
+recipes.edit
+recipes.update
+recipes.destroy</code></pre>
+        </section>
+
+        <!-- 3. Переименование отдельных маршрутов -->
+        <section class="card" id="custom-array">
+            <h2>3. Переименование конкретных маршрутов</h2>
+            <p>С помощью массива в <code>names()</code> можно изменить названия отдельных действий:</p>
+
+            <pre><code class="language-php">Route::resource('admin/recipes', RecipeController::class)->names([
+    'index'  => 'admin.recipes',
+    'create' => 'admin.recipes.create',
+]);</code></pre>
+        </section>
+
+        <!-- 4. Префикс для всех маршрутов -->
+        <section class="card" id="custom-prefix">
+            <h2>4. Задание общего префикса для всех имён</h2>
+            <p>Если передать строку в <code>names()</code>, она станет префиксом для всех маршрутов ресурса:</p>
+
+            <pre><code class="language-php">Route::resource('admin/recipes', RecipeController::class)
+    ->names('admin.recipes');</code></pre>
+
+            <p>В результате будут созданы имена:</p>
+            <pre><code class="language-text">admin.recipes.index
+admin.recipes.create
+admin.recipes.store
+admin.recipes.show
+admin.recipes.edit
+admin.recipes.update
+admin.recipes.destroy</code></pre>
+
+            <div class="note">
+                <b>Пример:</b> URL будет <code>/admin/recipes</code>, а имя маршрута — <code>admin.recipes.index</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Ресурсный контроллер</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Ресурсный контроллер</h1>
+            <p class="lead">Быстрое создание CRUD-операций (Create, Read, Update, Delete) и автоматическая привязка маршрутов.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Создание -->
+        <section class="card" id="resource-create">
+            <h2>1. Создание ресурсного контроллера</h2>
+            <p>Ресурсные контроллеры упрощают написание маршрутов и логики CRUD. Для создания выполните команду с флагом <code>--resource</code>:</p>
+
+            <pre><code class="language-bash">php artisan make:controller ProductController --resource</code></pre>
+
+            <p>Эта команда создаст контроллер с базовыми методами:</p>
+            <ul>
+                <li><code>index()</code> — показать список ресурсов;</li>
+                <li><code>create()</code> — показать форму для создания ресурса;</li>
+                <li><code>store()</code> — сохранить новый ресурс;</li>
+                <li><code>show($id)</code> — показать конкретный ресурс;</li>
+                <li><code>edit($id)</code> — показать форму для редактирования ресурса;</li>
+                <li><code>update($id)</code> — обновить конкретный ресурс;</li>
+                <li><code>destroy($id)</code> — удалить ресурс.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Маршруты -->
+        <section class="card" id="resource-routes">
+            <h2>2. Регистрация маршрутов</h2>
+            <p>Чтобы связать ресурсный контроллер с маршрутами, добавьте запись в файл <code>routes/web.php</code>:</p>
+
+            <pre><code class="language-php">use App\Http\Controllers\ProductController;
+
+Route::resource('products', ProductController::class);</code></pre>
+
+            <p>Если нужны только определённые методы, используйте <code>only()</code> или <code>except()</code>:</p>
+
+            <pre><code class="language-php">Route::resource('products', ProductController::class)->only(['index', 'show']);
+
+Route::resource('products', ProductController::class)->except(['create', 'edit']);</code></pre>
+        </section>
+
+        <!-- 3. Список маршрутов -->
+        <section class="card" id="routes-list">
+            <h2>3. Список создаваемых маршрутов</h2>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--line); text-align: left;">
+                            <th style="padding: 10px;">HTTP Method</th>
+                            <th style="padding: 10px;">URL</th>
+                            <th style="padding: 10px;">Action</th>
+                            <th style="padding: 10px;">Route Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--line);">
+                            <td style="padding: 10px;"><code>GET</code></td>
+                            <td style="padding: 10px;"><code>/products</code></td>
+                            <td style="padding: 10px;"><code>index</code></td>
+                            <td style="padding: 10px;"><code>products.index</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--line);">
+                            <td style="padding: 10px;"><code>GET</code></td>
+                            <td style="padding: 10px;"><code>/products/create</code></td>
+                            <td style="padding: 10px;"><code>create</code></td>
+                            <td style="padding: 10px;"><code>products.create</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--line);">
+                            <td style="padding: 10px;"><code>POST</code></td>
+                            <td style="padding: 10px;"><code>/products</code></td>
+                            <td style="padding: 10px;"><code>store</code></td>
+                            <td style="padding: 10px;"><code>products.store</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--line);">
+                            <td style="padding: 10px;"><code>GET</code></td>
+                            <td style="padding: 10px;"><code>/products/{id}</code></td>
+                            <td style="padding: 10px;"><code>show</code></td>
+                            <td style="padding: 10px;"><code>products.show</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--line);">
+                            <td style="padding: 10px;"><code>GET</code></td>
+                            <td style="padding: 10px;"><code>/products/{id}/edit</code></td>
+                            <td style="padding: 10px;"><code>edit</code></td>
+                            <td style="padding: 10px;"><code>products.edit</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--line);">
+                            <td style="padding: 10px;"><code>PUT/PATCH</code></td>
+                            <td style="padding: 10px;"><code>/products/{id}</code></td>
+                            <td style="padding: 10px;"><code>update</code></td>
+                            <td style="padding: 10px;"><code>products.update</code></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><code>DELETE</code></td>
+                            <td style="padding: 10px;"><code>/products/{id}</code></td>
+                            <td style="padding: 10px;"><code>destroy</code></td>
+                            <td style="padding: 10px;"><code>products.destroy</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

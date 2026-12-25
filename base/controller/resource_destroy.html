@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Метод destroy в ресурсном контроллере</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: метод destroy()</h1>
+            <p class="lead">Удаление записи из базы данных и связанного файла, а также вызов маршрута <code>DELETE</code> через форму или ссылку.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Общие сведения -->
+        <section class="card" id="destroy-info">
+            <h2>1. Особенности метода destroy</h2>
+            <ul>
+                <li>Используется в ресурсном контроллере для удаления записи.</li>
+                <li>Маршрут для <code>destroy</code> автоматически имеет HTTP-метод <code>DELETE</code>.</li>
+                <li>Вызвать этот метод из шаблона можно двумя способами: через HTML-форму или с помощью ссылки и JavaScript.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Пример метода -->
+        <section class="card" id="destroy-example">
+            <h2>2. Пример реализации метода</h2>
+            <p>Удаление записи из базы данных вместе с файлом изображения из папки:</p>
+
+            <pre><code class="language-php">public function destroy(string $id)
+{
+    // Находим продукт по ID
+    $product = Product::findOrFail($id);
+
+    // Проверяем, существует ли файл изображения, и удаляем его
+    if ($product->img && file_exists(public_path('storage/img/' . $product->img))) {
+        unlink(public_path('storage/img/' . $product->img));
+    }
+
+    // Удаляем продукт из базы данных
+    $product->delete();
+
+    // Создаём flash-сообщение
+    session()->flash('success', 'Товар удален');
+
+    // Перенаправляем на страницу списка продуктов
+    return redirect()->route('products.index');
+}</code></pre>
+        </section>
+
+        <!-- 3. Вызов через форму -->
+        <section class="card" id="destroy-form">
+            <h2>3. Удаление с помощью формы</h2>
+            <p>Поскольку HTML-формы не поддерживают метод <code>DELETE</code> напрямую, используются Blade-директивы <code>@csrf</code> и <code>@method('DELETE')</code>:</p>
+
+            <pre><code class="language-html">&lt;form action="{{ route('products.destroy', $id) }}" method="POST"&gt;
+    @csrf
+    @method('DELETE')
+    &lt;button type="submit"&gt;Удалить&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> Директива <code>@csrf</code> генерирует токен защиты от CSRF-атак, а <code>@method('DELETE')</code> подменяет HTTP-метод запроса для Laravel.
+            </div>
+        </section>
+
+        <!-- 4. Вызов через ссылку -->
+        <section class="card" id="destroy-link">
+            <h2>4. Использование ссылки вместо формы</h2>
+            <p>Если нужно стилизовать удаление как обычную ссылку, используют скрытую форму и JavaScript для её отправки:</p>
+
+            <pre><code class="language-html">&lt;a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $id }}').submit();"&gt;
+    Удалить
+&lt;/a&gt;
+
+&lt;form id="delete-form-{{ $id }}" action="{{ route('resourceName.destroy', $id) }}" method="POST" style="display: none;"&gt;
+    @csrf
+    @method('DELETE')
+&lt;/form&gt;</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

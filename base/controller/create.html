@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Создание контроллера</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Создание контроллера</h1>
+            <p class="lead">Генерация нового класса контроллера в терминале с помощью Artisan.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Базовое создание -->
+        <section class="card" id="create-controller">
+            <h2>1. Создание контроллера в терминале</h2>
+            <p>Контроллер создаётся с помощью консольной утилиты <code>artisan</code>:</p>
+
+            <pre><code class="language-bash">php artisan make:controller MainController</code></pre>
+
+            <ul>
+                <li><code>MainController</code> — название контроллера.</li>
+                <li>Слово <code>Controller</code> в конце названия является обязательным по соглашению Laravel.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Справка по команде -->
+        <section class="card" id="controller-help">
+            <h2>2. Справка и основные опции команды</h2>
+            <p>Чтобы посмотреть все доступные флаги и описание команды, выполните:</p>
+
+            <pre><code class="language-bash">php artisan make:controller --help</code></pre>
+
+            <p>Основные параметры (options):</p>
+            <ul>
+                <li><code>--api</code> — исключить методы <code>create</code> и <code>edit</code> (для API-контроллеров).</li>
+                <li><code>--type=TYPE</code> — вручную указать stub-файл шаблона для контроллера.</li>
+                <li><code>--force</code> — перезаписать класс, даже если контроллер уже существует.</li>
+                <li><code>-i, --invokable</code> — создать контроллер с одним методом (<code>__invoke</code>).</li>
+                <li><code>-m, --model[=MODEL]</code> — сгенерировать ресурсный контроллер для указанной модели.</li>
+                <li><code>-p, --parent[=PARENT]</code> — создать вложенный ресурсный контроллер.</li>
+                <li><code>-r, --resource</code> — создать ресурсный контроллер с CRUD-методами.</li>
+                <li><code>-R, --requests</code> — сгенерировать классы FormRequest для методов <code>store</code> и <code>update</code>.</li>
+                <li><code>--test</code> — создать сопутствующий PHPUnit-тест для контроллера.</li>
+                <li><code>--pest</code> — создать сопутствующий Pest-тест для контроллера.</li>
+            </ul>
+
+            <div class="note">
+                <b>Служебные флаги:</b> <code>-h, --help</code> (справка), <code>-q, --quiet</code> (тихий режим без вывода), <code>-V, --version</code> (версия приложения), <code>--ansi / --no-ansi</code> (управление цветным выводом), <code>-n, --no-interaction</code> (без интерактивных вопросов), <code>--env[=ENV]</code> (указание окружения), <code>-v | -vv | -vvv, --verbose</code> (уровень детализации вывода).
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>
