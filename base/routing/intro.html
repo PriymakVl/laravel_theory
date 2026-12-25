@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Введение в маршрутизацию</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Введение в маршрутизацию</h1>
+            <p class="lead">Основные принципы работы с маршрутами и структура файлов в папке <code>routes</code>.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Общие сведения -->
+        <section class="card" id="intro">
+            <h2>1. Как работают маршруты в Laravel</h2>
+            <p>Для создания и управления маршрутами (routes) в Laravel используется фасад (класс) <code>Route</code>. Все определения маршрутов располагаются в папке <code>routes/</code> вашего проекта.</p>
+        </section>
+
+        <!-- 2. Основные файлы -->
+        <section class="card" id="route-files">
+            <h2>2. Основные файлы маршрутов</h2>
+            <p>В зависимости от типа запроса маршруты разделены на несколько файлов:</p>
+            <ul>
+                <li><code>web.php</code> — для маршрутов, связанных с веб-интерфейсом (обычные HTTP-запросы, сессии, CSRF-защита).</li>
+                <li><code>api.php</code> — для маршрутов, связанных с API (как правило, возвращают данные в формате JSON).</li>
+                <li><code>console.php</code> — для регистрации консольных команд Artisan.</li>
+                <li><code>channels.php</code> — для настройки каналов вещания (Broadcasting).</li>
+            </ul>
+
+            <div class="note">
+                <b>Совет:</b> Для изучения актуальных возможностей маршрутизации всегда полезно обращаться к официальной документации Laravel в разделе <i>Routing</i>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Методы класса Route</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Методы класса Route</h1>
+            <p class="lead">Регистрация HTTP-методов (GET, POST, PUT, PATCH, DELETE, OPTIONS), универсальные и ресурсные маршруты.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Основные HTTP методы -->
+        <section class="card" id="http-methods">
+            <h2>1. Основные HTTP-методы</h2>
+            <p>Класс <code>Route</code> предоставляет отдельные методы для каждого стандартного типа HTTP-запроса:</p>
+
+            <pre><code class="language-php">// 1. get — обработка GET-запросов
+Route::get('/home', [HomeController::class, 'index']);
+
+// 2. post — обработка POST-запросов
+Route::post('/submit', [FormController::class, 'store']);
+
+// 3. put — полное обновление существующих данных
+Route::put('/update/{id}', [UpdateController::class, 'update']);
+
+// 4. delete — обработка DELETE-запросов
+Route::delete('/delete/{id}', [DeleteController::class, 'destroy']);
+
+// 5. patch — частичное обновление данных
+Route::patch('/update/{id}', [UpdateController::class, 'partialUpdate']);
+
+// 6. options — регистрация маршрута для разрешённых HTTP-методов
+Route::options('/info', function () {
+    return response()->json(['method' => 'options']);
+});</code></pre>
+        </section>
+
+        <!-- 2. Комбинированные методы -->
+        <section class="card" id="combined">
+            <h2>2. Универсальные методы (any и match)</h2>
+            <p>Если один маршрут должен отвечать сразу на несколько или на все HTTP-методы:</p>
+
+            <pre><code class="language-php">// 7. any — обрабатывает любые HTTP-методы
+Route::any('/submit', [FormController::class, 'handle']);
+
+// 8. match — позволяет указать конкретный список методов
+Route::match(['get', 'post'], '/submit', [FormController::class, 'handle']);</code></pre>
+        </section>
+
+        <!-- 3. Resource -->
+        <section class="card" id="resource">
+            <h2>3. Ресурсные маршруты (resource)</h2>
+            <p>Метод <code>resource()</code> одной строкой регистрирует полный набор CRUD-маршрутов для контроллера:</p>
+
+            <pre><code class="language-php">// 9. resource — регистрирует CRUD-маршруты
+Route::resource('posts', PostController::class);</code></pre>
+
+            <p>В контроллере при этом ожидаются стандартные методы:</p>
+            <ul>
+                <li><code>index</code> — вывод списка записей;</li>
+                <li><code>create</code> — форма создания новой записи;</li>
+                <li><code>store</code> — сохранение новой записи;</li>
+                <li><code>show</code> — просмотр одной записи;</li>
+                <li><code>edit</code> — форма редактирования записи;</li>
+                <li><code>update</code> — обновление записи;</li>
+                <li><code>destroy</code> — удаление записи.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Дополнительные методы класса Route</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Дополнительные методы Route</h1>
+            <p class="lead">Группировка маршрутов, middleware, префиксы, регулярные выражения и обработка 404 через fallback.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. group и middleware -->
+        <section class="card" id="group-middleware">
+            <h2>1. Группы маршрутов (group) и Middleware</h2>
+            <p>Метод <code>group()</code> объединяет маршруты в группу, чтобы применить к ним общие свойства (префиксы, middleware и т. д.). Метод <code>middleware()</code> подключает промежуточный слой к одному маршруту или группе.</p>
+
+            <pre><code class="language-php">// Группа маршрутов с общим middleware
+Route::group(['middleware' => 'auth'], function () {
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::get('/settings', [SettingsController::class, 'index']);
+});
+
+// Middleware для одного маршрута
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth');</code></pre>
+        </section>
+
+        <!-- 2. name и prefix -->
+        <section class="card" id="name-prefix">
+            <h2>2. Имена маршрутов (name) и префиксы (prefix)</h2>
+            <p>Метод <code>name()</code> присваивает маршруту имя для удобной ссылки на него в коде. Метод <code>prefix()</code> добавляет общий префикс ко всем URI внутри группы (например, <code>/admin/dashboard</code>).</p>
+
+            <pre><code class="language-php">// Имя маршрута
+Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+
+// Префикс для группы маршрутов
+Route::group(['prefix' => 'admin'], function () {
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+});</code></pre>
+        </section>
+
+        <!-- 3. where -->
+        <section class="card" id="where">
+            <h2>3. Ограничение параметров (where)</h2>
+            <p>Метод <code>where()</code> применяет регулярные выражения для проверки параметров маршрута:</p>
+
+            <pre><code class="language-php">Route::get('/user/{id}', [UserController::class, 'show'])
+    ->where('id', '[0-9]+');</code></pre>
+        </section>
+
+        <!-- 4. fallback -->
+        <section class="card" id="fallback">
+            <h2>4. Маршрут по умолчанию (fallback)</h2>
+            <p>Метод <code>fallback()</code> регистрирует маршрут, который сработает, если ни один другой маршрут не подошёл к запросу пользователя:</p>
+
+            <pre><code class="language-php">Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
+});</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> Маршрут <code>Route::fallback()</code> всегда должен располагаться в самом конце файла маршрутов.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

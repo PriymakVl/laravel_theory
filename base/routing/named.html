@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Именованные маршруты</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Именованные маршруты</h1>
+            <p class="lead">Создание уникальных имён для маршрутов и их использование в шаблонах Blade и контроллерах.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Зачем нужны -->
+        <section class="card" id="why">
+            <h2>1. Зачем нужны именованные маршруты</h2>
+            <ul>
+                <li>Позволяют задавать уникальное имя маршруту.</li>
+                <li>Дают возможность обращаться к маршруту по имени, а не по URI.</li>
+                <li>Удобны при генерации ссылок и выполнении редиректов.</li>
+                <li>Если URI изменится, имя маршрута останется прежним — не придётся править ссылки по всему проекту.</li>
+                <li>Улучшают читаемость кода.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Создание -->
+        <section class="card" id="define">
+            <h2>2. Объявление именованного маршрута</h2>
+            <p>Для задания имени к определению маршрута добавляется метод <code>name()</code>:</p>
+
+            <pre><code class="language-php">Route::get('/posts/{id}', [PostController::class, 'show'])->name('posts.show');</code></pre>
+        </section>
+
+        <!-- 3. Blade -->
+        <section class="card" id="blade">
+            <h2>3. Использование в шаблоне Blade</h2>
+            <p>В представлениях (Blade) для генерации ссылки применяется хелпер <code>route()</code>:</p>
+
+            <pre><code class="language-php">&lt;a href="{{ route('posts.show', ['id' => $post->id]) }}"&gt;
+    Просмотр поста
+&lt;/a&gt;</code></pre>
+        </section>
+
+        <!-- 4. Контроллер -->
+        <section class="card" id="controller">
+            <h2>4. Использование в контроллере</h2>
+            <p>Внутри контроллера именованный маршрут удобно использовать для перенаправления (редиректа):</p>
+
+            <pre><code class="language-php">return redirect()->route('posts.show', ['id' => $post->id]);</code></pre>
+
+            <div class="note">
+                <b>Совет:</b> Использование имён с точкой (например, <code>posts.show</code>, <code>posts.index</code>) помогает логически группировать маршруты и делает код понятнее.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

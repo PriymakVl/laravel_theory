@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Базовая маршрутизация</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Базовая маршрутизация</h1>
+            <p class="lead">Подключение контроллеров, обработка GET/POST-запросов, параметры и имена маршрутов.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Подключение -->
+        <section class="card" id="imports">
+            <h2>1. Подключение необходимых классов</h2>
+            <p>В начале файла маршрутов (например, <code>routes/web.php</code>) необходимо импортировать фасад <code>Route</code> и нужные контроллеры:</p>
+
+            <pre><code class="language-php">use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Route;</code></pre>
+        </section>
+
+        <!-- 2. GET и POST -->
+        <section class="card" id="get-post">
+            <h2>2. Базовые GET и POST запросы</h2>
+            <p>Для обработки стандартного перехода по странице используется метод <code>get()</code>, а для отправки форм и создания данных — метод <code>post()</code>:</p>
+
+            <pre><code class="language-php">// GET запрос
+Route::get('/products', [ProductController::class, 'index']);
+
+// POST запрос
+Route::post('/product/add', [ProductController::class, 'create']);</code></pre>
+        </section>
+
+        <!-- 3. Параметры -->
+        <section class="card" id="parameters">
+            <h2>3. Маршрут с параметром</h2>
+            <p>Динамические части URI указываются в фигурных скобках. Знак вопроса <code>?</code> показывает, что параметр является необязательным:</p>
+
+            <pre><code class="language-php">Route::get('/product/{id?}', [ProductController::class, 'view']);</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> Если параметр помечен как необязательный (<code>{id?}</code>), обязательно задайте ему значение по умолчанию в методе контроллера (например, <code>public function view($id = null)</code>).
+            </div>
+        </section>
+
+        <!-- 4. Имя маршрута -->
+        <section class="card" id="route-name">
+            <h2>4. Маршрут с именем</h2>
+            <p>С помощью метода <code>name()</code> можно задать маршруту уникальное имя (в данном примере — <code>product</code>), чтобы удобно ссылаться на него в коде:</p>
+
+            <pre><code class="language-php">Route::get('/product/{id}', [ProductController::class, 'view'])->name('product');</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
