@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Подключение к базе данных</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: подключение к базе данных</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Настройка файла .env -->
+        <section class="card" id="env-setup">
+            <h2>1. Настройка файла .env</h2>
+            <p>Для соединения с базой данных необходимо указать параметры подключения в файле <code>.env</code>:</p>
+
+            <pre><code class="language-ini">DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=guestbook
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+
+            <div class="teacher">
+                <b>Важно для OpenServer 6:</b> В параметре <code>DB_HOST</code> вместо <code>127.0.0.1</code> нужно указать имя модуля установленной версии СУБД, например: <code>DB_HOST=MySQL-8.2</code>.
+            </div>
+
+            <p><strong>Расшифровка параметров:</strong></p>
+            <ul>
+                <li><code>DB_CONNECTION</code> — тип СУБД (<code>mysql</code>, если используете MySQL).</li>
+                <li><code>DB_HOST</code> — <code>127.0.0.1</code> или <code>localhost</code> для стандартных локальных серверов (для OpenServer 6 — имя модуля).</li>
+                <li><code>DB_PORT</code> — <code>3306</code>, если используется стандартный порт MySQL.</li>
+                <li><code>DB_DATABASE</code> — имя базы данных (в данном случае <code>guestbook</code>).</li>
+                <li><code>DB_USERNAME</code> — имя пользователя MySQL (например, <code>root</code>).</li>
+                <li><code>DB_PASSWORD</code> — пароль пользователя MySQL (может быть пустым).</li>
+            </ul>
+        </section>
+
+        <!-- 2. Проверка конфигурации подключения -->
+        <section class="card" id="verify-connection">
+            <h2>2. Проверка конфигурации подключения</h2>
+            <p>После изменения файла <code>.env</code> необходимо выполнить в консоли следующие команды:</p>
+
+            <pre><code class="language-bash">php artisan config:clear
+php artisan migrate</code></pre>
+
+            <ul>
+                <li><code>php artisan config:clear</code> — очищает кэш конфигураций, чтобы Laravel загрузил новые значения из <code>.env</code>.</li>
+                <li><code>php artisan migrate</code> — выполняет миграции и создаёт необходимые таблицы, если они определены в проекте.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Опциональная настройка config/database.php -->
+        <section class="card" id="config-database">
+            <h2>3. Настройка файла config/database.php (опционально)</h2>
+            <p>В большинстве случаев достаточно изменить только файл <code>.env</code>.</p>
+
+            <div class="note">
+                <b>Совет:</b> При необходимости параметры подключения можно также явно указать непосредственно в файле <code>config/database.php</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-ini.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>
