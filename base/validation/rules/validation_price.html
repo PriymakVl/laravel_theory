@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Валидация цены с копейками</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: валидация цены с копейками</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Для проверки, что значение является ценой с копейками, используется правило валидации <code>decimal</code>.</p>
+        </section>
+
+        <!-- 1. Ровно 2 знака после точки -->
+        <section class="card" id="exact-two">
+            <h2>1. Ровно 2 знака после десятичного разделителя</h2>
+            <pre><code class="language-php">'price' => ['required', 'decimal:2'],</code></pre>
+            <p>Это означает, что число должно иметь ровно 2 знака после десятичного разделителя:</p>
+            <ul>
+                <li><code>125.50</code> — да</li>
+                <li><code>125.99</code> — да</li>
+                <li><code>125.5</code> — нет</li>
+                <li><code>125</code> — нет</li>
+                <li><code>125.555</code> — нет</li>
+                <li><code>abc</code> — нет</li>
+            </ul>
+        </section>
+
+        <!-- 2. От 0 до 2 знаков -->
+        <section class="card" id="range-two">
+            <h2>2. От 0 до 2 знаков после десятичного разделителя</h2>
+            <p>Если нужно разрешить от 0 до 2 знаков:</p>
+            <pre><code class="language-php">'price' => ['required', 'decimal:0,2'],</code></pre>
+            <p>Тогда:</p>
+            <ul>
+                <li><code>125</code> — да</li>
+                <li><code>125.5</code> — да</li>
+                <li><code>125.50</code> — да</li>
+                <li><code>125.555</code> — нет</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

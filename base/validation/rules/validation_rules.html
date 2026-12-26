@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Часто используемые правила валидации</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            text-align: left;
+        }
+        th {
+            background: #f0f3f8;
+            color: var(--ink);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: часто используемые правила валидации</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Шпаргалка по основным встроенным правилам валидации, которые чаще всего применяются при обработке форм в Laravel.</p>
+        </section>
+
+        <!-- 1. Таблица правил -->
+        <section class="card" id="rules-table">
+            <h2>1. Список правил</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Правило</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>required</code></td>
+                        <td>Поле обязательно для заполнения</td>
+                    </tr>
+                    <tr>
+                        <td><code>string</code></td>
+                        <td>Поле должно быть строкой</td>
+                    </tr>
+                    <tr>
+                        <td><code>max:255</code></td>
+                        <td>Максимальная длина строки</td>
+                    </tr>
+                    <tr>
+                        <td><code>min:8</code></td>
+                        <td>Минимальная длина строки</td>
+                    </tr>
+                    <tr>
+                        <td><code>email</code></td>
+                        <td>Должно быть валидным email</td>
+                    </tr>
+                    <tr>
+                        <td><code>unique:table,column</code></td>
+                        <td>Должно быть уникальным в указанной таблице и колонке</td>
+                    </tr>
+                    <tr>
+                        <td><code>confirmed</code></td>
+                        <td>Поле должно иметь подтверждение (например, <code>password_confirmation</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>numeric</code></td>
+                        <td>Должно быть числом</td>
+                    </tr>
+                    <tr>
+                        <td><code>boolean</code></td>
+                        <td>Должно быть <code>true</code> или <code>false</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>date</code></td>
+                        <td>Должно быть датой</td>
+                    </tr>
+                    <tr>
+                        <td><code>in:value1,value2</code></td>
+                        <td>Значение должно быть одним из списка</td>
+                    </tr>
+                    <tr>
+                        <td><code>exists:table,column</code></td>
+                        <td>Значение должно существовать в указанной таблице</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

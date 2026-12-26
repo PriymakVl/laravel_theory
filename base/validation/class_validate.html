@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Создание класса валидации данных (Form Request)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: создание класса валидации данных</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Для крупных форм и чистой архитектуры в Laravel удобно выносить логику валидации из контроллера в отдельный класс Form Request. Такой класс используется в контроллере вместо метода <code>$request->validate()</code> и автоматически проверяет данные ещё до выполнения метода контроллера.</p>
+        </section>
+
+        <!-- 1. Создание класса -->
+        <section class="card" id="create-class">
+            <h2>1. Создание класса</h2>
+            <ul>
+                <li>Класс используется в контроллере вместо метода <code>validate()</code>.</li>
+                <li>Создаётся по адресу <code>app/Http/Requests</code></li>
+                <li>После создания файла нужно отредактировать его, добавив правила валидации и сообщения об ошибках.</li>
+            </ul>
+
+            <p>Для создания класса выполните следующую команду:</p>
+            <pre><code class="language-bash">php artisan make:request ProductRequest</code></pre>
+        </section>
+
+        <!-- 2. Пример использования в контроллере -->
+        <section class="card" id="usage">
+            <h2>2. Пример использования в контроллере</h2>
+            <p>Импортируйте созданный класс и укажите его как тип параметра <code>$request</code>. Метод <code>validated()</code> вернёт только проверенные данные:</p>
+
+            <pre><code class="language-php">use App\Http\Requests\ProductRequest;
+
+public function store(ProductRequest $request)
+{
+    Product::create($request->validated());
+
+    return redirect()->back()->with('success', 'Товар успешно добавлен.');
+}</code></pre>
+        </section>
+
+        <!-- 3. Пример класса -->
+        <section class="card" id="class-example">
+            <h2>3. Пример класса ProductRequest</h2>
+            <pre><code class="language-php">&lt;?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ProductRequest extends FormRequest
+{
+    // Определяет, авторизован ли пользователь для выполнения этого запроса.
+    public function authorize(): bool
+    {
+        return true; // Изменить на false, если требуется запретить доступ
+    }
+
+    // Правила валидации для запроса.
+    public function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+        ];
+    }
+
+    // Сообщения об ошибках валидации.
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Поле "Название" обязательно для заполнения.',
+            'description.required' => 'Поле "Описание" обязательно для заполнения.',
+        ];
+    }
+}</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>По умолчанию в новом классе метод <code>authorize()</code> возвращает <code>false</code>, что вызовет ошибку <code>403 Forbidden</code>. Не забудьте изменить значение на <code>true</code>, если проверка прав не нужна.</li>
+                    <li>Если данные не проходят правила из <code>rules()</code>, Laravel сам выполнит редирект обратно с ошибками и старыми данными формы.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

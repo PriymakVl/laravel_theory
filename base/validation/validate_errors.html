@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Вывод ошибок валидации в Blade</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: вывод ошибок валидации</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Когда данные формы не проходят валидацию, Laravel автоматически передаёт в шаблон Blade переменную <code>$errors</code>. Ошибки можно вывести либо единым списком, либо рядом с каждым конкретным полем формы.</p>
+        </section>
+
+        <!-- 1. Вывод всех ошибок -->
+        <section class="card" id="all-errors">
+            <h2>1. Вывод всех ошибок</h2>
+            <p>Чтобы показать пользователю общий блок со всеми ошибками валидации, проверьте <code>$errors->any()</code> и переберите <code>$errors->all()</code>:</p>
+
+            <pre><code class="language-markup">@if ($errors->any())
+    &lt;div class="alert alert-danger"&gt;
+        &lt;ul&gt;
+            @foreach ($errors->all() as $error)
+                &lt;li&gt;{{ $error }}&lt;/li&gt;
+            @endforeach
+        &lt;/ul&gt;
+    &lt;/div&gt;
+@endif</code></pre>
+        </section>
+
+        <!-- 2. Вывод ошибки для конкретного поля -->
+        <section class="card" id="field-error">
+            <h2>2. Вывод ошибки для конкретного поля</h2>
+            <p>С помощью директивы <code>@error('имя_поля')</code> можно отобразить сообщение об ошибке прямо под нужным <code>&lt;input&gt;</code>. Внутри блока доступна переменная <code>$message</code>:</p>
+
+            <pre><code class="language-markup">&lt;div class="form-group"&gt;
+    &lt;label for="name"&gt;Name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}"&gt;
+    @error('name')
+        &lt;div class="panel alert-danger mt-2"&gt;{{ $message }}&lt;/div&gt;
+    @enderror
+&lt;/div&gt;</code></pre>
+
+            <div class="note">
+                <b>Совет:</b> добавляйте <code>value="{{ old('name') }}"</code>, чтобы после перезагрузки страницы с ошибкой пользователю не приходилось вводить данные заново.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

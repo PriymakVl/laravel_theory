@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Проверка уникальности по двум колонкам</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: проверка уникальности по двум колонкам</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Встроенное правило Laravel <code>Rule::unique()</code> можно настраивать дополнительным условием <code>where()</code>, чтобы проверять уникальность пары значений в двух колонках одновременно.</p>
+        </section>
+
+        <!-- 1. Пример использования -->
+        <section class="card" id="example">
+            <h2>1. Пример с Rule::unique() и where()</h2>
+            <pre><code class="language-php">use Illuminate\Validation\Rule;
+
+'tag_id' => [
+    'required',
+    Rule::unique('recipes_tags')
+        ->where(fn ($query) => $query->where('recipe_id', $request->recipe_id)),
+],</code></pre>
+
+            <p>В результате Laravel выполняет примерно такой SQL-запрос:</p>
+            <pre><code class="language-sql">SELECT * FROM recipes_tags WHERE tag_id = ? AND recipe_id = ?</code></pre>
+            <p>Именно поэтому получается проверка уникальности по двум колонкам.</p>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>Это правило делает только проверку на уровне приложения.</li>
+                    <li>Оно не создаёт составной уникальный индекс для таблицы в базе данных.</li>
+                    <li>На практике обычно используют обе проверки:
+                        <ul>
+                            <li>сначала валидацию — для удобного сообщения пользователю;</li>
+                            <li>затем уникальный индекс в миграции — для гарантии целостности данных.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+</body>
+
+</html>

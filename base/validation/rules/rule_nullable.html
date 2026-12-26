@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Правило валидации nullable</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: правило валидации nullable</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Правило <code>nullable</code> означает, что поле не является обязательным, но если оно присутствует в запросе, то должно соответствовать другим указанным правилам валидации.</p>
+        </section>
+
+        <!-- 1. Пример использования -->
+        <section class="card" id="example">
+            <h2>1. Пример использования</h2>
+            <pre><code class="language-php">$request->validate([
+    // Необязательное, но если указано, должно быть валидным email
+    'email' => ['nullable', 'email'],
+    // Необязательное, но если указано, должно быть целым числом не меньше 18
+    'age' => 'nullable|integer|min:18',
+]);</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li><code>nullable</code> нужно использовать <strong>до других правил</strong>, иначе Laravel может не обработать поле корректно.</li>
+                    <li><code>nullable</code> не делает поле «пустым», оно просто разрешает ему принимать значение <code>null</code> (или отсутствовать).</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

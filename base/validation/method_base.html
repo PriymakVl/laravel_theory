@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Метод validate (базовый пример)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: метод validate() — базовый пример</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Метод <code>$request->validate()</code> позволяет быстро проверить входящие данные формы прямо в контроллере. Если все правила выполнены, метод возвращает массив проверенных данных, который удобно передавать в модель для сохранения.</p>
+        </section>
+
+        <!-- 1. Пример использования в контроллере -->
+        <section class="card" id="example">
+            <h2>1. Пример в контроллере</h2>
+            <p>В методе <code>store</code> проверим поля имени, почты и пароля, после чего создадим пользователя:</p>
+
+            <pre><code class="language-php">public function store(Request $request)
+{
+    // Валидация данных
+    $validatedData = $request->validate([
+        // Обязательно, строка, максимум 255 символов
+        'name' => 'required|string|max:255',
+        // Обязательно, корректный email, уникальный в таблице users
+        'email' => 'required|email|unique:users,email',
+        // Обязательно, минимум 8 символов
+        'password' => 'required|min:8',
+    ]);
+
+    $user = User::create($validatedData);
+
+    return redirect()->back()->with('success', 'Пользователь успешно создан.');
+}</code></pre>
+
+            <div class="note">
+                <b>Обратите внимание:</b> в правилах между <code>email</code> и <code>unique</code> обязательно ставится разделитель <code>|</code>, а имя колонки после запятой пишется без пробела: <code>unique:users,email</code>.
+            </div>
+        </section>
+
+        <!-- 2. Кастомизация сообщений -->
+        <section class="card" id="custom-messages">
+            <h2>2. Кастомизация сообщений об ошибках</h2>
+            <p>Чтобы заменить стандартные тексты ошибок на свои, передайте второй массив в метод <code>validate()</code> в формате <code>'поле.правило' => 'текст сообщения'</code>:</p>
+
+            <pre><code class="language-php">$request->validate([
+    'email' => 'required|email',
+], [
+    'email.required' => 'Поле email обязательно для заполнения.',
+    'email.email' => 'Введите корректный email.',
+]);</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>Метод <code>validate()</code> возвращает только те поля, для которых были заданы правила — это защищает от попадания лишних данных в базу.</li>
+                    <li>Чтобы сработал <code>User::create($validatedData)</code>, поля <code>name</code>, <code>email</code> и <code>password</code> должны быть перечислены в свойстве <code>$fillable</code> модели <code>User</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

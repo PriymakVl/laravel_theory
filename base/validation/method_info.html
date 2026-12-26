@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — О методе validate</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: метод validate() — теория</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Метод <code>validate()</code> — это встроенный способ проверки данных HTTP-запроса в Laravel. Под капотом он является сокращённой обёрткой над <code>Validator::make()</code> и отлично подходит для небольших форм.</p>
+        </section>
+
+        <!-- 1. Основные особенности -->
+        <section class="card" id="features">
+            <h2>1. Основные особенности</h2>
+            <ul>
+                <li>Используется для валидации данных формы.</li>
+                <li>Является сокращённой обёрткой над <code>Validator::make()</code>.</li>
+                <li>Проверяет входящие данные на соответствие заданным правилам.</li>
+                <li>Удобен для небольших форм и простых сценариев в контроллере.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Что происходит при ошибке валидации -->
+        <section class="card" id="on-error">
+            <h2>2. Что происходит, если данные не проходят валидацию</h2>
+            <p>Если хотя бы одно правило не выполнено, Laravel автоматически выполняет следующие действия:</p>
+            <ul>
+                <li>редиректит пользователя обратно на предыдущую страницу с ошибками;</li>
+                <li>сохраняет введённые данные формы (они не удаляются и доступны через хелпер <code>old()</code>);</li>
+                <li>передаёт ошибки валидации в представление через переменную <code>$errors</code>;</li>
+                <li>выбрасывает исключение <code>ValidationException</code> (для API/AJAX-запросов возвращается JSON с кодом <code>422</code>).</li>
+            </ul>
+
+            <div class="note">
+                <b>Совет:</b> для крупных форм с большим количеством правил и сложной логикой лучше выносить валидацию в отдельный класс Form Request (<code>php artisan make:request</code>).
+            </div>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>В Blade-шаблоне проверить наличие ошибок можно с помощью <code>$errors->any()</code>, а вывести все сообщения — циклом по <code>$errors->all()</code>.</li>
+                    <li>Чтобы сохранить старое значение в поле ввода, используйте <code>value="{{ old('email') }}"</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

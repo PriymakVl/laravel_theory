@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Создание кастомных правил валидации</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: кастомные правила валидации</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Если встроенных правил валидации Laravel недостаточно, можно создать собственное правило с произвольной логикой проверки.</p>
+        </section>
+
+        <!-- 1. Создание правила -->
+        <section class="card" id="create">
+            <h2>1. Создание правила</h2>
+            <p>Выполните Artisan-команду:</p>
+            <pre><code class="language-bash">php artisan make:rule Uppercase</code></pre>
+            <p>Созданный файл будет находиться по пути <code>app/Rules/Uppercase.php</code>.</p>
+        </section>
+
+        <!-- 2. Пример использования -->
+        <section class="card" id="usage">
+            <h2>2. Пример использования</h2>
+            <p>Импортируйте класс правила и передайте его экземпляр в массиве правил:</p>
+
+            <pre><code class="language-php">use App\Rules\Uppercase;
+
+// В методе контроллера
+$request->validate([
+    'name' => ['required', new Uppercase],
+]);
+
+// В классе Form Request
+public function rules()
+{
+    return [
+        'name' => ['required', new Uppercase],
+    ];
+}</code></pre>
+        </section>
+
+        <!-- 3. Пример файла правила -->
+        <section class="card" id="rule-file">
+            <h2>3. Пример файла Uppercase.php</h2>
+            <pre><code class="language-php">&lt;?php
+
+namespace App\Rules;
+
+use Illuminate\Contracts\Validation\Rule;
+
+class Uppercase implements Rule
+{
+    public function passes($attribute, $value)
+    {
+        // Логика проверки (здесь должно быть условие)
+        return strtoupper($value) === $value;
+    }
+
+    // Получить сообщение об ошибке валидации.
+    public function message()
+    {
+        return 'The :attribute must be uppercase.';
+    }
+}</code></pre>
+
+            <div class="note">
+                <b>Примечание:</b> в Laravel 10+ интерфейс <code>Rule</code> заменён на <code>ValidationRule</code> с методом <code>validate(string $attribute, mixed $value, Closure $fail): void</code>, но показанный вариант через <code>passes()</code> и <code>message()</code> часто встречается в более старых проектах и учебных примерах.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

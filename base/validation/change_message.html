@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Изменение сообщений при валидации</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: изменение сообщений при валидации</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>В Laravel можно переопределить стандартные тексты ошибок валидации четырьмя основными способами: прямо в методе <code>validate()</code>, через фасад <code>Validator</code>, в классе Form Request или глобально в языковом файле.</p>
+        </section>
+
+        <!-- 1. Метод validate -->
+        <section class="card" id="method-validate">
+            <h2>1. Метод validate()</h2>
+            <p>Передайте массив пользовательских сообщений вторым аргументом в <code>$request->validate()</code>. Плейсхолдер <code>:min</code> автоматически подменится значением из правила:</p>
+
+            <pre><code class="language-php">public function store(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email',
+        'name' => 'required|min:3',
+    ], [
+        'email.required' => 'Пожалуйста, введите email.',
+        'email.email' => 'Email должен быть корректным.',
+        'name.required' => 'Имя обязательно.',
+        'name.min' => 'Имя должно быть не короче :min символов.',
+    ]);
+
+    // Дальше логика сохранения
+}</code></pre>
+        </section>
+
+        <!-- 2. Класс Validator -->
+        <section class="card" id="class-validator">
+            <h2>2. Класс Validator</h2>
+            <p>При ручной валидации через <code>Validator::make()</code> сообщения передаются третьим аргументом:</p>
+
+            <pre><code class="language-php">use Illuminate\Support\Facades\Validator;
+
+$validator = Validator::make($request->all(), [
+    'email' => 'required|email',
+], [
+    'email.required' => 'Поле Email обязательно.',
+    'email.email' => 'Введите корректный Email.',
+]);
+
+if ($validator->fails()) {
+    return back()->withErrors($validator)->withInput();
+}</code></pre>
+        </section>
+
+        <!-- 3. Метод messages в собственном классе валидации -->
+        <section class="card" id="form-request-messages">
+            <h2>3. Метод messages() в собственном классе валидации</h2>
+            <p>В классе Form Request (например, <code>ProductRequest</code>) переопределите метод <code>messages()</code>:</p>
+
+            <pre><code class="language-php">public function messages(): array
+{
+    return [
+        'email.required' => 'Поле Email обязательно для заполнения.',
+        'email.email' => 'Введите корректный Email адрес.',
+    ];
+}</code></pre>
+        </section>
+
+        <!-- 4. Глобально -->
+        <section class="card" id="global-lang">
+            <h2>4. Глобально в файле validation.php</h2>
+            <p>Чтобы настроить сообщения сразу для всего приложения, отредактируйте секцию <code>custom</code> в файле <code>resources/lang/ru/validation.php</code> (в новых версиях Laravel — <code>lang/ru/validation.php</code>):</p>
+
+            <pre><code class="language-php">'custom' => [
+    'email' => [
+        'required' => 'Не забудьте ввести email!',
+        'email' => 'Это точно email?',
+    ],
+],</code></pre>
+
+            <div class="note">
+                <b>Проверьте локаль:</b> в <code>config/app.php</code> язык должен быть установлен на русский:
+                <pre><code class="language-php">'locale' => 'ru',</code></pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
