@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Class Request</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Class Request</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Класс <code>Request</code> содержит всю информацию о текущем HTTP-запросе, отправленном приложению. Он предоставляет удобный объектно-ориентированный способ взаимодействия с входящими данными.</p>
+        </section>
+
+        <!-- 1. Основные возможности -->
+        <section class="card" id="features">
+            <h2>1. Основные возможности и назначение</h2>
+            <ol>
+                <li>Содержит всю информацию о текущем HTTP-запросе, отправленном приложению.</li>
+                <li>Предоставляет методы для доступа к данным запроса, таким как параметры <code>GET</code>, <code>POST</code>, заголовки, файлы и многое другое.</li>
+                <li>Используется для обработки и валидации входящих HTTP-запросов.</li>
+                <li>Помогает вынести логику валидации из контроллера в отдельные классы, что улучшает читаемость и поддержку кода.</li>
+            </ol>
+        </section>
+
+        <!-- 2. Методы для получения данных -->
+        <section class="card" id="methods">
+            <h2>2. Методы для получения данных из запроса</h2>
+            <ul>
+                <li><code>all()</code> — возвращает все данные запроса.</li>
+                <li><code>input('key')</code> — возвращает значение определённого ключа.</li>
+                <li><code>get('key')</code> — аналог <code>input()</code>.</li>
+                <li><code>only(['key1', 'key2'])</code> — возвращает только указанные ключи.</li>
+                <li><code>except(['key1', 'key2'])</code> — исключает указанные ключи и возвращает остальные.</li>
+            </ul>
+
+            <div class="note">
+                <b>Совет:</b> Для работы с классом в контроллере необходимо подключить пространство имён <code>use Illuminate\Http\Request;</code>.
+            </div>
+        </section>
+
+        <!-- 3. Получение данных из формы -->
+        <section class="card" id="usage">
+            <h2>3. Получение данных из формы</h2>
+            <p>Пример использования методов класса <code>Request</code> внутри метода контроллера:</p>
+
+            <pre><code class="language-php">use Illuminate\Http\Request;
+
+public function store(Request $request)
+{
+    // Получить все данные
+    $data = $request->all();
+
+    // Получить значение поля "name"
+    $name = $request->input('name');
+
+    // Только "name" и "email"
+    $filtered = $request->only(['name', 'email']);
+
+    // Исключить "password"
+    $excluded = $request->except(['password']);
+}</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
