@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Отладка в Blade </title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: отладка в Blade</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Функция <code>dd()</code> (расшифровывается как <em>dump and die</em>) выводит подробную информацию о переменной в удобном интерактивном виде и сразу останавливает выполнение скрипта. В шаблонизаторе Blade для этого существует удобная директива <code>@dd()</code>.</p>
+        </section>
+
+        <!-- 1. Базовое использование -->
+        <section class="card" id="basic-usage">
+            <h2>1. Базовое использование в Blade</h2>
+            <p>Чтобы проверить содержимое переменной прямо в шаблоне, используйте директиву <code>@dd()</code>:</p>
+
+            <pre><code class="language-php">@dd($user)</code></pre>
+
+            <p>Эта запись компилируется в обычный PHP-код <code>&lt;?php dd($user); ?&gt;</code>. После вывода данных рендеринг страницы остановится, и всё, что идёт ниже по шаблону, не отобразится.</p>
+
+            <p>Также можно вызывать <code>dd()</code> напрямую через PHP-теги:</p>
+
+            <pre><code class="language-php">@php
+    dd($user);
+@endphp</code></pre>
+        </section>
+
+        <!-- 2. Вывод нескольких переменных -->
+        <section class="card" id="multiple-vars">
+            <h2>2. Вывод нескольких переменных</h2>
+            <p>В директиву <code>@dd()</code> можно передать сразу несколько аргументов через запятую — все они отобразятся на экране в одном отладочном блоке:</p>
+
+            <pre><code class="language-php">@dd($user, $posts, $settings)</code></pre>
+
+            <p>Если нужно проверить конкретное свойство объекта или результат выражения:</p>
+
+            <pre><code class="language-php">@dd($user->name, $posts->count(), request()->all())</code></pre>
+        </section>
+
+        <!-- 3. Использование в циклах и условиях -->
+        <section class="card" id="loops-conditions">
+            <h2>3. Использование в циклах и условиях</h2>
+            <p>При отладке цикла <code>@foreach</code> директива <code>@dd()</code> остановит выполнение на первой же итерации:</p>
+
+            <pre><code class="language-php">@foreach ($users as $user)
+    @dd($user)
+    &lt;p&gt;{{ $user->name }}&lt;/p&gt;
+@endforeach</code></pre>
+
+            <p>Чтобы остановить выполнение на конкретном элементе, оберните вызов в условие <code>@if</code>:</p>
+
+            <pre><code class="language-php">@foreach ($users as $user)
+    @if ($loop->last)
+        @dd($user)
+    @endif
+    &lt;p&gt;{{ $user->name }}&lt;/p&gt;
+@endforeach</code></pre>
+        </section>
+
+        <!-- 4. Альтернативы: @dump() и get_defined_vars() -->
+        <section class="card" id="alternatives">
+            <h2>4. Полезные приёмы и альтернативы</h2>
+
+            <p><strong>Вариант 1. Директива <code>@dump()</code></strong></p>
+            <p>Если нужно посмотреть значение переменной, но <strong>не останавливать</strong> отрисовку страницы, используйте <code>@dump()</code>:</p>
+
+            <pre><code class="language-php">@foreach ($users as $user)
+    @dump($user->email)
+    &lt;p&gt;{{ $user->name }}&lt;/p&gt;
+@endforeach</code></pre>
+
+            <p><strong>Вариант 2. Просмотр всех доступных переменных в шаблоне</strong></p>
+            <p>Чтобы увидеть вообще все переменные, переданные в текущий Blade-шаблон:</p>
+
+            <pre><code class="language-php">@dd(get_defined_vars())</code></pre>
+        </section>
+
+        <!-- 5. Важные замечания -->
+        <section class="card" id="notes">
+            <h2>5. Важные замечания</h2>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li><code>@dd()</code> полностью прерывает выполнение скрипта и не отдаёт остальной HTML-код браузеру.</li>
+                    <li>Не оставляйте вызовы <code>@dd()</code> и <code>@dump()</code> на рабочем сервере (в production).</li>
+                    <li>Для вывода нескольких элементов цикла подряд без остановки используйте <code>@dump()</code>.</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <b>Совет:</b> Не оборачивайте <code>dd()</code> в двойные фигурные скобки <code>{{ dd($user) }}</code> — это избыточно, так как функция сама завершает работу скрипта и не возвращает строку для экранирования.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
