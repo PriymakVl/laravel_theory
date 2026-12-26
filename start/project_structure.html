@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Структура фреймворка</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        th, td {
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #eef2f7;
+            color: var(--ink);
+            font-weight: 600;
+        }
+        td:first-child {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: структура фреймворка</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Проект на Laravel имеет чёткую и продуманную структуру каталогов. Обратите внимание, что для разных версий Laravel состав папок может незначительно отличаться.</p>
+        </section>
+
+        <!-- 1. Важные файлы и инструменты -->
+        <section class="card" id="files">
+            <h2>1. Важные файлы и инструменты</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Файл</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>artisan</code></td>
+                        <td>Консольный инструмент для выполнения задач (создание моделей, миграций и др.).</td>
+                    </tr>
+                    <tr>
+                        <td><code>composer.json</code></td>
+                        <td>Содержит зависимости проекта, подключаемые через Composer.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.env</code></td>
+                        <td>Файл конфигурации окружения (ключи, доступы к БД и другие настройки).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 2. Основные каталоги приложения -->
+        <section class="card" id="directories">
+            <h2>2. Основные каталоги приложения</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Каталог</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>app/</code></td>
+                        <td>Основной каталог приложения с контроллерами, моделями и другими компонентами.</td>
+                    </tr>
+                    <tr>
+                        <td><code>app/Console/</code></td>
+                        <td>Для консольных команд (artisan).</td>
+                    </tr>
+                    <tr>
+                        <td><code>app/Exceptions/</code></td>
+                        <td>Обработка исключений, логика ошибок.</td>
+                    </tr>
+                    <tr>
+                        <td><code>app/Http/</code></td>
+                        <td>Содержит контроллеры, middleware и маршруты HTTP-запросов.</td>
+                    </tr>
+                    <tr>
+                        <td><code>app/Models/</code></td>
+                        <td>Модели для работы с базой данных (Eloquent ORM).</td>
+                    </tr>
+                    <tr>
+                        <td><code>app/Providers/</code></td>
+                        <td>Сервис-провайдеры, которые регистрируют сервисы.</td>
+                    </tr>
+                    <tr>
+                        <td><code>bootstrap/</code></td>
+                        <td>Файлы начальной загрузки и настройки автозагрузки.</td>
+                    </tr>
+                    <tr>
+                        <td><code>config/</code></td>
+                        <td>Конфигурационные файлы для базы данных, почты, кэша и т. д.</td>
+                    </tr>
+                    <tr>
+                        <td><code>database/</code></td>
+                        <td>Миграции, сидеры и фабрики для базы данных.</td>
+                    </tr>
+                    <tr>
+                        <td><code>public/</code></td>
+                        <td>Публичная директория для ресурсов, доступных извне (CSS, JS, изображения).</td>
+                    </tr>
+                    <tr>
+                        <td><code>resources/</code></td>
+                        <td>Представления (views), языковые файлы и фронтенд-ресурсы (Blade, Vue и т. д.).</td>
+                    </tr>
+                    <tr>
+                        <td><code>routes/</code></td>
+                        <td>Файлы маршрутов приложения (<code>web.php</code>, <code>api.php</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>storage/</code></td>
+                        <td>Для хранения сессий, кэша, логов и временных данных.</td>
+                    </tr>
+                    <tr>
+                        <td><code>tests/</code></td>
+                        <td>Тесты для приложения (функциональные и интеграционные тесты).</td>
+                    </tr>
+                    <tr>
+                        <td><code>vendor/</code></td>
+                        <td>Зависимости проекта, установленные через Composer.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</body>
+
+</html>

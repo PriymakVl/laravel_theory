@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Установка фреймворка</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: установка фреймворка</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Новый проект Laravel устанавливается с помощью пакетного менеджера <strong>Composer</strong> прямо из терминала.</p>
+        </section>
+
+        <!-- 1. Команда установки -->
+        <section class="card" id="install-command">
+            <h2>1. Команда установки</h2>
+            <p>Перейдите в папку будущего проекта и выполните команду:</p>
+
+            <pre><code class="language-bash">composer create-project laravel/laravel . "12.*"</code></pre>
+
+            <div class="teacher">
+                <b>Разбор команды:</b>
+                <ul>
+                    <li>Точка (<code>.</code>) в команде указывает, что файлы фреймворка будут загружены в <strong>текущую папку</strong>.</li>
+                    <li><code>"12.*"</code> — указана 12-я версия Laravel.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Настройка проекта</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: настройка проекта</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Параметры настройки для локального проекта и проекта, размещённого на хостинге, как правило, отличаются.</p>
+        </section>
+
+        <!-- 1. Файл .env -->
+        <section class="card" id="env-file">
+            <h2>1. Файл конфигурации окружения (.env)</h2>
+            <p>Для удобства все настройки окружения (ключи приложения, доступы к базе данных, почте и другие параметры) вынесены в отдельный файл <code>.env</code>.</p>
+            <p>Файл <code>.env</code> расположен в <strong>корне проекта</strong>.</p>
+
+            <div class="teacher">
+                <b>Важно:</b> Не добавляйте файл <code>.env</code> в публичные репозитории Git — он содержит конфиденциальные данные (пароли и ключи). Для примера структуры настроек используется файл <code>.env.example</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</body>
+
+</html>

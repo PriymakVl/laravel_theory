@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Запуск встроенного сервера</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: запуск встроенного сервера</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Laravel содержит встроенный сервер для локальной разработки. Он запускает приложение из папки проекта и подходит для проверки маршрутов, контроллеров и шаблонов.</p>
+        </section>
+
+        <!-- 1. Базовый запуск -->
+        <section class="card" id="basic-run">
+            <h2>1. Базовый запуск</h2>
+            <p>Для запуска встроенного сервера выполните команду:</p>
+
+            <pre><code class="language-bash">php artisan serve</code></pre>
+
+            <p>После запуска в терминале появится адрес приложения. Обычно это:</p>
+            <pre><code class="language-text">http://127.0.0.1:8000</code></pre>
+        </section>
+
+        <!-- 2. Порядок работы -->
+        <section class="card" id="workflow">
+            <h2>2. Порядок работы</h2>
+            <ol>
+                <li>Откройте терминал в корневой папке Laravel-проекта, где расположен файл <code>artisan</code>.</li>
+                <li>Выполните команду <code>php artisan serve</code>.</li>
+                <li>Откройте адрес из сообщения терминала в браузере.</li>
+                <li>Чтобы остановить сервер, нажмите <code>Ctrl + C</code> в том же окне терминала.</li>
+            </ol>
+        </section>
+
+        <!-- 3. Другой порт или доступ из сети -->
+        <section class="card" id="custom-port">
+            <h2>3. Другой порт или доступ из сети</h2>
+            <p>Если порт <code>8000</code> занят, укажите свободный порт. Для проверки с другого устройства в локальной сети добавьте параметр <code>--host=0.0.0.0</code>:</p>
+
+            <pre><code class="language-bash">php artisan serve --port=8080
+php artisan serve --host=0.0.0.0 --port=8080</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> Встроенный сервер предназначен только для разработки и обучения. Для рабочего сайта используйте веб-сервер Nginx или Apache вместе с PHP-FPM.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

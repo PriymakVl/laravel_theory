@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Файл .htaccess</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: файл .htaccess</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Файл <code>.htaccess</code> в Laravel используется для создания «единой точки входа» и перенаправления всех входящих запросов в папку <code>public/</code>.</p>
+        </section>
+
+        <!-- 1. Размещение и содержимое -->
+        <section class="card" id="setup">
+            <h2>1. Размещение и содержимое файла</h2>
+            <p>Файл <code>.htaccess</code> размещается в <strong>корне проекта</strong> и содержит следующие правила для веб-сервера Apache:</p>
+
+            <pre><code class="language-apacheconf">RewriteEngine on
+RewriteCond %{REQUEST_URI} !^public
+RewriteRule ^(.*)$ public/$1 [L]</code></pre>
+
+            <div class="note">
+                <b>Зачем это нужно:</b> Все публично доступные файлы (CSS, JS, изображения и <code>index.php</code>) находятся в каталоге <code>public/</code>, поэтому такое перенаправление защищает системные файлы проекта (например, <code>.env</code> и папку <code>app/</code>) от прямого доступа через браузер.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-apacheconf.min.js"></script>
+</body>
+
+</html>
