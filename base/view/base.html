@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Представления (View)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: представления (View)</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Подключение нужного HTML-шаблона и передача в него данных в Laravel осуществляются при помощи функции <code>view()</code>.</p>
+        </section>
+
+        <!-- 1. Подключение шаблона и передача данных -->
+        <section class="card" id="view-usage">
+            <h2>1. Возврат шаблона из контроллера</h2>
+            <p>В первом аргументе функции <code>view()</code> указывается путь к шаблону через точку, а во втором — массив передаваемых данных:</p>
+
+            <pre><code class="language-php">class ProductController extends Controller
+{
+    public function index()
+    {
+        $products = Product::all();
+
+        // Возвращаем шаблон с данными
+        return view('product.index', ['products' => $products]);
+    }
+}</code></pre>
+
+            <div class="teacher">
+                <b>Разбор пути <code>'product.index'</code>:</b>
+                <ul>
+                    <li><code>product</code> — папка внутри <code>resources/views</code> (принято давать ей такое же название, как и контроллеру).</li>
+                    <li><code>index</code> — имя файла шаблона без расширения.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. Расположение и расширение файлов -->
+        <section class="card" id="file-location">
+            <h2>2. Создание файла шаблона</h2>
+            <p>HTML-шаблоны для данного примера создаются в папке <code>resources/views/product</code>.</p>
+            <p>Так как Laravel использует шаблонизатор <strong>Blade</strong>, файл должен иметь расширение <code>.blade.php</code>:</p>
+
+            <pre><code class="language-bash">resources/views/product/index.blade.php</code></pre>
+
+            <div class="note">
+                <b>Совет:</b> Внутри файла <code>index.blade.php</code> переданный массив <code>['products' => $products]</code> автоматически становится доступен в виде переменной <code>$products</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

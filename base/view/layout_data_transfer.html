@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Передача данных в layout</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: передача данных в layout</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>В Laravel есть несколько способов передать данные в layout. Выбор подходящего способа зависит от того, откуда именно должны браться эти данные и как часто они нужны.</p>
+        </section>
+
+        <!-- Способ 1. View Composer -->
+        <section class="card" id="view-composer">
+            <h2>1. View Composer (рекомендуется)</h2>
+            <p>Файл <code>app/Providers/AppServiceProvider.php</code>:</p>
+
+            <pre><code class="language-php">use Illuminate\Support\Facades\View;
+
+// Если layout называется layouts/main.blade.php, то:
+public function boot(): void
+{
+    View::composer('layouts.main', function ($view) {
+        $view->with('categories', Category::orderBy('name')->get());
+    });
+}</code></pre>
+
+            <p>Вывод данных в шаблоне:</p>
+
+            <pre><code class="language-markup">&lt;ul&gt;
+    @foreach($categories as $category)
+        &lt;li&gt;{{ $category->name }}&lt;/li&gt;
+    @endforeach
+&lt;/ul&gt;</code></pre>
+        </section>
+
+        <!-- Способ 2. View::share() -->
+        <section class="card" id="view-share">
+            <h2>2. View::share()</h2>
+            <p>Подходит, если данные простые и не требуют сложных вычислений или запросов к БД:</p>
+
+            <pre><code class="language-php">use Illuminate\Support\Facades\View;
+
+public function boot(): void
+{
+    View::share('siteName', 'Мой сайт');
+}</code></pre>
+
+            <p>Теперь переменная доступна во всех представлениях:</p>
+
+            <pre><code class="language-markup">{{ $siteName }}</code></pre>
+        </section>
+
+        <!-- Способ 3. Базовый контроллер -->
+        <section class="card" id="base-controller">
+            <h2>3. Базовый контроллер</h2>
+            <p>Используется, если контроллеры наследуются от одного общего класса:</p>
+
+            <pre><code class="language-php">class Controller extends BaseController
+{
+    public function __construct()
+    {
+        view()->share('siteName', 'Мой сайт');
+    }
+}</code></pre>
+        </section>
+
+        <!-- Способ 4. Middleware -->
+        <section class="card" id="middleware">
+            <h2>4. Middleware</h2>
+            <p>Подходит, если данные зависят от текущего пользователя, сессии и т. д.:</p>
+
+            <pre><code class="language-php">public function handle($request, Closure $next)
+{
+    view()->share('user', auth()->user());
+
+    return $next($request);
+}</code></pre>
+
+            <div class="note">
+                <b>Итог:</b> Для данных из базы данных, которые нужны только в конкретном макете (например, меню категорий), лучше всего подходит <code>View::composer()</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

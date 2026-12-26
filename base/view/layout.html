@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Макеты (Layout)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: макеты (Layout)</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Макет (layout) содержит общие элементы страницы, такие как шапка (<code>header</code>), подвал (<code>footer</code>) и другие повторяющиеся части сайта.</p>
+        </section>
+
+        <!-- 1. Основные правила -->
+        <section class="card" id="rules">
+            <h2>1. Основные правила работы с макетами</h2>
+            <ul>
+                <li>В макете места для вставки дочерних секций указываются с помощью директивы <code>@yield</code>.</li>
+                <li>В одном макете можно подключать несколько секций (например, <code>title</code> и <code>content</code>).</li>
+                <li>В дочерних шаблонах (views) используемый макет указывается с помощью директивы <code>@extends</code>.</li>
+                <li>В Laravel принято сохранять макеты в каталоге <code>resources/views/layouts</code>.</li>
+                <li>Так как фреймворк использует шаблонизатор Blade, файлы должны иметь расширение <code>.blade.php</code> (пример: <code>main_layout.blade.php</code>).</li>
+            </ul>
+        </section>
+
+        <!-- 2. Пример макета -->
+        <section class="card" id="layout-example">
+            <h2>2. Пример макета</h2>
+            <p>Файл <code>resources/views/layouts/main_layout.blade.php</code>:</p>
+
+            <pre><code class="language-markup">&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;@yield('title', 'Default Title')&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Шапка сайта --&gt;
+
+    &lt;!-- Основное содержимое страницы --&gt;
+    &lt;div class="main"&gt;
+        @yield('content')
+    &lt;/div&gt;
+
+    &lt;!-- Подвал сайта --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+
+        <!-- 3. Пример дочернего шаблона -->
+        <section class="card" id="view-example">
+            <h2>3. Пример шаблона</h2>
+            <p>Подключаем созданный макет и заполняем его секции:</p>
+
+            <pre><code class="language-markup">&lt;!-- Подключение макета --&gt;
+@extends('layouts.main_layout')
+
+@section('title', 'My Page Title')
+
+&lt;!-- Шаблон HTML --&gt;
+@section('content')
+    &lt;h1&gt;Welcome to My Page&lt;/h1&gt;
+    &lt;p&gt;This is the content of the page.&lt;/p&gt;
+@endsection</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>Второй аргумент в <code>@yield('title', 'Default Title')</code> задаёт значение по умолчанию, если дочерний шаблон не передал свою секцию <code>title</code>.</li>
+                    <li>Для коротких текстовых секций (как <code>title</code>) закрывающая директива <code>@endsection</code> не нужна.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+</body>
+
+</html>
