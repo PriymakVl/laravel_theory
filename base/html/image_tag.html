@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Подключение изображения</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: подключение изображения</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Для подключения изображений и других ресурсов, находящихся в папке <code>public</code>, в Laravel используется вспомогательная функция <code>asset()</code>.</p>
+        </section>
+
+        <!-- 1. Пример подключения -->
+        <section class="card" id="example">
+            <h2>1. Подключение изображения из папки <code>public</code></h2>
+            <p>Если файл расположен по пути <code>public/images/dog.jpg</code>, подключить его в Blade-шаблоне можно следующим образом:</p>
+
+            <pre><code class="language-html">&lt;img src="{{ asset('images/dog.jpg') }}" alt="Image"&gt;</code></pre>
+        </section>
+
+        <!-- 2. Как работает функция asset() -->
+        <section class="card" id="asset-details">
+            <h2>2. Особенности функции <code>asset()</code></h2>
+            <p>Функция <code>asset()</code> генерирует полный URL-адрес к файлам внутри директории <code>public</code>.</p>
+
+            <p>Она может принимать второй необязательный аргумент, который задаёт протокол ссылки:</p>
+            <ul>
+                <li><code>true</code> — использовать протокол <strong>HTTPS</strong>.</li>
+                <li><code>false</code> — использовать протокол <strong>HTTP</strong>.</li>
+            </ul>
+
+            <pre><code class="language-html">&lt;!-- Принудительный HTTPS --&gt;
+&lt;img src="{{ asset('images/dog.jpg', true) }}" alt="Image"&gt;
+
+&lt;!-- Принудительный HTTP --&gt;
+&lt;img src="{{ asset('images/dog.jpg', false) }}" alt="Image"&gt;</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> В пути внутри <code>asset()</code> не нужно указывать саму папку <code>public/</code> — функция автоматически ссылается на неё как на корень публичных файлов.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

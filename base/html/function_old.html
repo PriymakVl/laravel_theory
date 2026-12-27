@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Функция old()</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: функция <code>old()</code></h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Функция <code>old()</code> используется в Laravel для заполнения значений в полях формы и удобной обработки возможных ошибок валидации.</p>
+        </section>
+
+        <!-- 1. Как работает функция old() -->
+        <section class="card" id="how-it-works">
+            <h2>1. Как работает функция <code>old()</code></h2>
+            <ul>
+                <li>Пытается получить старое значение для поля, которое ввёл пользователь, если форма была отправлена, но произошла ошибка валидации.</li>
+                <li>Laravel автоматически сохраняет старые данные из запроса в сессию, чтобы пользователь не терял введённые значения после ошибок.</li>
+                <li>Если старое значение недоступно (например, форма ещё не была отправлена), используется значение по умолчанию — например, из редактируемого объекта.</li>
+            </ul>
+
+            <div class="note">
+                <b>Упрощённая схема работы:</b>
+                <ul>
+                    <li>Если <code>old('ключ')</code> существует (форма отправлена с ошибкой) — возвращается старое значение.</li>
+                    <li>Если <code>old('ключ')</code> не существует — возвращается <code>значение_по_умолчанию</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. Пример использования -->
+        <section class="card" id="example">
+            <h2>2. Пример использования</h2>
+            <p>Передача второго аргумента (<code>$product-&gt;name</code>) позволяет подставить текущее значение из базы данных, если старого ввода в сессии нет:</p>
+
+            <pre><code class="language-html">&lt;input type="text" name="name" value="{{ old('name', $product-&gt;name) }}"&gt;</code></pre>
+        </section>
+
+        <!-- 3. Преимущества -->
+        <section class="card" id="benefits">
+            <h2>3. Преимущества</h2>
+            <div class="teacher">
+                <b>Почему стоит использовать <code>old()</code>:</b>
+                <ul>
+                    <li><strong>Удобство для пользователя:</strong> если валидация не прошла, пользователю не нужно заново вводить все данные.</li>
+                    <li><strong>Гибкость:</strong> позволяет использовать одно и то же представление (Blade-шаблон) как для добавления нового товара, так и для редактирования существующего.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Создание выпадающего списка select</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: создание выпадающего списка</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Для формирования HTML-списка <code>&lt;select&gt;</code> из данных базы в Laravel удобно использовать метод Eloquent <code>pluck()</code> в сочетании с циклом <code>@foreach</code> в Blade-шаблоне.</p>
+        </section>
+
+        <!-- 1. Получение данных -->
+        <section class="card" id="data">
+            <h2>1. Получение данных в контроллере</h2>
+            <p>Метод <code>pluck('name', 'id')</code> возвращает коллекцию пар <code>[id =&gt; name]</code>, которая идеально подходит для тегов <code>&lt;option&gt;</code>:</p>
+
+            <pre><code class="language-php">$categories = Category::pluck('name', 'id'); // [id =&gt; name]</code></pre>
+        </section>
+
+        <!-- 2. Вывод списка в Blade -->
+        <section class="card" id="blade-select">
+            <h2>2. Вывод списка в Blade</h2>
+            <p>Перебираем полученный массив и подставляем <code>$id</code> в атрибут <code>value</code>, а <code>$name</code> — в текст пункта:</p>
+
+            <pre><code class="language-html">&lt;select name="category_id"&gt;
+    &lt;option value=""&gt;-- выберите --&lt;/option&gt;
+    @foreach ($categories as $id =&gt; $name)
+        &lt;option value="{{ $id }}"&gt;{{ $name }}&lt;/option&gt;
+    @endforeach
+&lt;/select&gt;</code></pre>
+        </section>
+
+        <!-- 3. Добавление атрибута selected -->
+        <section class="card" id="selected">
+            <h2>3. Добавление атрибута <code>selected</code></h2>
+            <p>Чтобы автоматически выбрать нужный пункт (например, при редактировании записи или после ошибки валидации), сравниваем текущий <code>$id</code> с выбранным значением <code>$selectedId</code>:</p>
+
+            <pre><code class="language-html">&lt;select name="category_id"&gt;
+    &lt;option value=""&gt;-- выберите --&lt;/option&gt;
+    @foreach ($categories as $id =&gt; $name)
+        &lt;option value="{{ $id }}" {{ $selectedId == $id ? 'selected' : '' }}&gt;
+            {{ $name }}
+        &lt;/option&gt;
+    @endforeach
+&lt;/select&gt;</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>Первым аргументом в <code>pluck('name', 'id')</code> указывается значение (текст опции), а вторым — ключ (<code>value</code>).</li>
+                    <li>Не забудьте передать переменную <code>$categories</code> (и при необходимости <code>$selectedId</code>) из контроллера в представление.</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <b>Совет:</b> Вместо тернарного оператора в современных версиях Laravel можно также использовать встроенную Blade-директиву <code>@selected($selectedId == $id)</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

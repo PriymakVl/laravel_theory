@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Основы работы с формами</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: основы работы с формами</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>При создании HTML-форм в Laravel используются специальные Blade-директивы и функции-хелперы для защиты от CSRF-атак, сохранения введённых значений и удобного вывода ошибок валидации.</p>
+        </section>
+
+        <!-- 1. Пример формы -->
+        <section class="card" id="form-example">
+            <h2>1. Пример формы в Blade</h2>
+
+            <pre><code class="language-html">&lt;form action="{{ route('user.add') }}" method="POST"&gt;
+    &lt;!-- Токен для защиты от CSRF атак --&gt;
+    @csrf
+
+    &lt;label for="name"&gt;Имя:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" value="{{ old('name') }}"&gt;
+    @error('name')
+        &lt;div style="color:red;"&gt;{{ $message }}&lt;/div&gt;
+    @enderror
+
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" value="{{ old('email') }}"&gt;
+    @error('email')
+        &lt;div style="color:red;"&gt;{{ $message }}&lt;/div&gt;
+    @enderror
+
+    &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+
+        <!-- 2. Директивы Blade -->
+        <section class="card" id="directives">
+            <h2>2. Основные директивы</h2>
+            <ul>
+                <li><code>@csrf</code> — вставляет скрытое поле с CSRF-токеном (Cross-Site Request Forgery). Этот токен защищает форму от подделки межсайтовых запросов. Без него Laravel заблокирует отправку POST-формы (ошибка 419).</li>
+                <li><code>@error('name') ... @enderror</code> — проверяет наличие ошибки валидации для указанного поля. Если ошибка есть, внутри блока доступна переменная <code>$message</code> с текстом ошибки.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Функции-хелперы -->
+        <section class="card" id="helpers">
+            <h2>3. Полезные функции</h2>
+            <ul>
+                <li><code>old('name')</code> — возвращает старое значение введённого поля, если форма была отправлена с ошибками валидации. Это избавляет пользователя от повторного заполнения всех полей.</li>
+                <li><code>route('user.add')</code> — генерирует URL-адрес по имени маршрута, избавляя от жёсткой привязки к пути и упрощая поддержку приложения.</li>
+            </ul>
+
+            <p>Пример маршрута и его использования в форме:</p>
+            <pre><code class="language-php">// Маршрут с именем в routes/web.php
+Route::post('/user/add', [UserController::class, 'add'])->name('user.add');</code></pre>
+
+            <pre><code class="language-html">&lt;!-- Генерация URL в атрибуте action --&gt;
+&lt;form action="{{ route('user.add') }}" method="POST"&gt;</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> Директиву <code>@csrf</code> необходимо добавлять в каждую форму, отправляемую методами <code>POST</code>, <code>PUT</code>, <code>PATCH</code> или <code>DELETE</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

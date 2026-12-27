@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Генерация URL-адресов</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: генерация URL-адресов</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>В Laravel для формирования ссылок в коде и Blade-шаблонах используются вспомогательные функции (хелперы) <code>route()</code> и <code>url()</code>. Они избавляют от жёсткой привязки к адресам и упрощают поддержку проекта.</p>
+        </section>
+
+        <!-- 1. Функция route() -->
+        <section class="card" id="route-function">
+            <h2>1. Функция <code>route()</code></h2>
+            <p>Используется для генерации URL-адресов на основе <strong>имён маршрутов</strong>. Это позволяет изменять сам путь маршрута в одном месте, не редактируя ссылки по всему проекту.</p>
+
+            <p>Сигнатура функции:</p>
+            <pre><code class="language-php">route(string $name, array|mixed $parameters = [], bool $absolute = true)</code></pre>
+
+            <p>Функция принимает 3 аргумента:</p>
+            <ul>
+                <li><code>$name</code> — имя маршрута, заданное через метод <code>->name('...')</code>.</li>
+                <li><code>$parameters</code> — массив параметров для маршрута (по умолчанию <code>[]</code>).</li>
+                <li><code>$absolute</code> — флаг, указывающий, должен ли URL быть абсолютным (<code>true</code>) или относительным (<code>false</code>).</li>
+            </ul>
+        </section>
+
+        <!-- 2. Примеры использования route() -->
+        <section class="card" id="route-examples">
+            <h2>2. Примеры использования <code>route()</code></h2>
+
+            <p><strong>С обязательным параметром:</strong></p>
+            <pre><code class="language-php">// Маршрут
+Route::get('/product/{id}', [MainController::class, 'product'])->name('product');
+
+// Генерация URL: http://example.com/product/5
+route('product', $product->id);</code></pre>
+
+            <p><strong>Без обязательного параметра (GET-параметр в строке запроса):</strong></p>
+            <pre><code class="language-php">// Маршрут
+Route::get('/products', [ProductController::class, 'index'])->name('products');
+
+// Генерация URL: http://example.com/products?cat_id=3
+route('products', ['cat_id' => $product->cat_id]);</code></pre>
+
+            <p><strong>Использование в теге ссылки (Blade):</strong></p>
+            <pre><code class="language-html">&lt;a href="{{ route('product', $product->id) }}"&gt;Link name&lt;/a&gt;</code></pre>
+        </section>
+
+        <!-- 3. Функция url() -->
+        <section class="card" id="url-function">
+            <h2>3. Функция <code>url()</code></h2>
+            <p>Используется для генерации URL-адреса по явно указанному пути без привязки к имени маршрута:</p>
+
+            <pre><code class="language-php">echo url('/dashboard');
+// Выведет: http://example.com/dashboard</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>Функция <code>route()</code> предпочтительнее <code>url()</code>, так как работает с именованными маршрутами.</li>
+                    <li>Если вы измените URI маршрута с <code>/product/{id}</code> на <code>/item/{id}</code>, все вызовы <code>route('product', $id)</code> продолжат работать без изменений.</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <b>Совет:</b> Если в <code>route()</code> передать третьим аргументом <code>false</code>, вы получите относительный путь (например, <code>/product/5</code> вместо полного адреса с доменом).
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
+```[cite: 1, 2, 3, 10]
+
+---
+
+### 2. `laravel_html_select.html`
+
+```html
+
+```[cite: 4, 10]
+
+---
+
+### 3. `laravel_image_tag.html`
+
+```html
+
+```[cite: 5, 10]
+
+---
+
+### 4. `laravel_static_file.html`
+
+```html
+
+```[cite: 6, 10]
+
+---
+
+### 5. `laravel_form_base.html`
+
+```html
+
+```[cite: 7, 8, 9, 10]

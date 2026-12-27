@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Подключение статических файлов</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: подключение статических файлов</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p>Для хранения статических файлов (<code>css</code>, <code>js</code>, <code>img</code> и др.) в Laravel используется папка <code>public</code>. Например, файл стилей можно разместить по пути <code>public/css/style.css</code>.</p>
+        </section>
+
+        <!-- 1. Способы подключения -->
+        <section class="card" id="methods">
+            <h2>1. Способы подключения в Blade-шаблоне</h2>
+            <p>Подключить статический файл можно двумя способами:</p>
+            <ul>
+                <li>Через абсолютный адрес (например, <code>/public/css/style.css</code>).</li>
+                <li>С помощью встроенной функции <code>asset()</code> (рекомендуемый способ).</li>
+            </ul>
+
+            <pre><code class="language-html">&lt;!-- Абсолютный адрес --&gt;
+&lt;link rel="stylesheet" href="/public/css/style.css"&gt;
+
+&lt;!-- Функция asset() --&gt;
+&lt;link rel="stylesheet" href="{{ asset('css/style.css') }}"&gt;
+
+&lt;!-- Подключение изображения с динамическим именем файла --&gt;
+&lt;img src="{{ asset('img/' . $product-&gt;img) }}" alt="Product"&gt;</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b> Использование функции <code>asset()</code> предпочтительнее прямого пути, так как она корректно формирует URL независимо от настроек веб-сервера (например, когда корнем домена является сама папка <code>public</code>).
+            </div>
+
+            <div class="note">
+                <b>Совет:</b> При конкатенации строк внутри <code>asset()</code> следите за наличием слэша в конце папки: <code>asset('img/' . $product->img)</code>.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
