@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Вложенный ресурсный контроллер</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: вложенный ресурсный контроллер</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Вступление -->
+        <section class="card" id="intro">
+            <p><strong>Вложенный ресурсный контроллер</strong> (объявляемый через точку, например <code>recipes.tags</code>) используется, когда дочерняя сущность логически привязана к конкретной родительской записи (например, теги к конкретному рецепту). Обычный ресурсный маршрут <code>Route::resource()</code> генерирует URL без родителя (<code>/tags/create</code>), а вложенный позволяет сразу передавать нужный параметр в URL и методы контроллера.</p>
+            <div class="note">
+                <b>Отличие от обычного ресурса:</b> вложенный контроллер всегда добавляет родительскую сущность в URL (<code>/recipes/{recipe}/tags/...</code>) и передаёт её первым аргументом (<code>Recipe $recipe</code>) во все используемые методы контроллера — даже в те, которые работают по умолчанию.
+            </div>
+        </section>
+
+        <!-- 1. Регистрация маршрута -->
+        <section class="card" id="route">
+            <h2>1. Регистрация вложенного ресурса</h2>
+            <p>В файле <code>routes/web.php</code> объявляем вложенный ресурс с нужными методами в <code>only()</code>:</p>
+
+            <pre><code class="language-php">use App\Http\Controllers\RecipeTagController;
+
+Route::resource('recipes.tags', RecipeTagController::class)
+    ->only(['create', 'store', 'destroy']);</code></pre>
+
+            <div class="note">
+                <b>Что создаст Laravel:</b>
+                <ul>
+                    <li><code>GET /recipes/{recipe}/tags/create</code> → <code>recipes.tags.create</code> (<code>@create</code>)</li>
+                    <li><code>POST /recipes/{recipe}/tags</code> → <code>recipes.tags.store</code> (<code>@store</code>)</li>
+                    <li><code>DELETE /recipes/{recipe}/tags/{tag}</code> → <code>recipes.tags.destroy</code> (<code>@destroy</code>)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. Контроллер -->
+        <section class="card" id="controller">
+            <h2>2. Методы вложенного контроллера</h2>
+            <p>Каждый метод автоматически принимает родительскую модель <code>Recipe $recipe</code> первым аргументом (либо сам ID):</p>
+
+            <pre><code class="language-php">use App\Models\Recipe;
+use App\Models\Tag;
+use Illuminate\Http\Request;
+
+class RecipeTagController extends Controller
+{
+    public function create(Recipe $recipe)
+    {
+        return view('tags.create', compact('recipe'));
+    }
+
+    public function store(Request $request, Recipe $recipe)
+    {
+        // логика сохранения тега для $recipe
+    }
+
+    public function destroy(Recipe $recipe, Tag $tag)
+    {
+        // логика удаления $tag у $recipe
+    }
+}</code></pre>
+        </section>
+
+        <!-- 3. Генерация ссылки -->
+        <section class="card" id="link">
+            <h2>3. Генерация ссылок в Blade</h2>
+            <p>В шаблоне передаём нужное значение в функцию <code>route()</code>:</p>
+
+            <pre><code class="language-html">&lt;a href="{{ route('recipes.tags.create', $recipe->id) }}"&gt;Добавить&lt;/a&gt;</code></pre>
+
+            <div class="teacher">
+                <b>Важно:</b>
+                <ul>
+                    <li>Запись <code>recipes.tags</code> через точку — единственный стандартный способ привязать дочерний ресурс к родительскому без создания отдельных маршрутов вручную.</li>
+                    <li>Имя параметра в методах контроллера (<code>$recipe</code>) должно совпадать с именем родительского ресурса в единственном числе.</li>
+                    <li>Для маршрутов с двумя параметрами (например, <code>destroy</code>) в Blade передаются оба ID: <code>route('recipes.tags.destroy', [$recipe->id, $tag->id])</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
