@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Хранение цены (decimal)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel Migration: Цена (decimal)</h1>
+            <p class="lead">Правильный тип данных для хранения денежных значений в базе данных.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Тип decimal -->
+        <section class="card" id="price-decimal">
+            <h2>1. Использование типа decimal</h2>
+            <p>Для хранения цены в миграциях Laravel обычно используют тип <code>decimal</code>:</p>
+
+            <pre><code class="language-php">$table->decimal('price', 10, 2)->default(0.00);</code></pre>
+
+            <ul>
+                <li><code>10</code> — общее количество цифр (<strong>precision</strong>).</li>
+                <li><code>2</code> — количество цифр после запятой (<strong>scale</strong>).</li>
+            </ul>
+
+            <div class="note">
+                <b>Диапазон значений:</b> с параметрами <code>(10, 2)</code> в столбце можно хранить значения от <code>-99999999.99</code> до <code>99999999.99</code>.
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Prism.js Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

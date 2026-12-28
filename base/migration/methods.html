@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Методы описания полей в миграциях</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Методы миграций</h1>
+            <p class="lead">Пример создания таблицы, основные типы полей и модификаторы.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Пример миграции -->
+        <section class="card" id="migration-example">
+            <h2>1. Пример миграции (таблица posts)</h2>
+            <p>В методе <code>up()</code> описывается создание таблицы через <code>Schema::create</code>, а в <code>down()</code> — её удаление:</p>
+
+            <pre><code class="language-php">// Создание таблицы posts
+public function up()
+{
+    Schema::create('posts', function (Blueprint $table) {
+        $table->id();               // Поле id
+        $table->string('author');   // Поле author
+        $table->text('text');       // Поле text
+        $table->timestamps();       // Поля created_at и updated_at
+    });
+}
+
+// Откат миграции (удаление таблицы)
+public function down()
+{
+    Schema::dropIfExists('posts');
+}</code></pre>
+        </section>
+
+        <!-- 2. Основные методы -->
+        <section class="card" id="base-methods">
+            <h2>2. Основные методы для создания полей</h2>
+            <ul>
+                <li><code>$table->id()</code> — создаёт первичный ключ типа <code>bigInteger</code> с автоинкрементом.</li>
+                <li><code>$table->integer('column_name')</code> — создаёт столбец для целого числа.</li>
+                <li><code>$table->float('column_name', $total, $places)</code> — создаёт столбец с числом с плавающей точкой, где <code>$total</code> — общая длина числа, а <code>$places</code> — количество десятичных знаков.</li>
+                <li><code>$table->string('column_name', $length = 255)</code> — создаёт строковый столбец, где <code>$length</code> — максимальная длина строки.</li>
+                <li><code>$table->text('column_name')</code> — создаёт текстовый столбец для длинных строк.</li>
+                <li><code>$table->boolean('column_name')</code> — создаёт логический столбец, принимающий значения <code>true</code> или <code>false</code>.</li>
+                <li><code>$table->timestamps()</code> — добавляет столбцы <code>created_at</code> и <code>updated_at</code> для автоматического отслеживания времени создания и обновления записи.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Дополнительные методы -->
+        <section class="card" id="extra-methods">
+            <h2>3. Дополнительные методы и модификаторы</h2>
+            <ul>
+                <li><code>$table->nullable()</code> — позволяет полю принимать значение <code>null</code>.</li>
+                <li><code>$table->default($value)</code> — устанавливает значение по умолчанию для поля.</li>
+                <li><code>$table->unique('column_name')</code> — создаёт уникальный индекс для поля.</li>
+                <li><code>$table->index('column_name')</code> — создаёт обычный индекс для поля.</li>
+                <li><code>$table->foreign('column_name')->references('column_name')->on('table_name')</code> — создаёт внешний ключ (связь) с другой таблицей.</li>
+                <li><code>$table->rememberToken()</code> — добавляет столбец <code>remember_token</code>, используемый в системе аутентификации («Запомнить меня»).</li>
+                <li><code>onDelete()</code> и <code>onUpdate()</code> — используются для настройки каскадных действий при удалении или обновлении связанных записей.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

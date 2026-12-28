@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Откат миграций</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Откат миграций</h1>
+            <p class="lead">Команды Artisan для отмены применённых миграций и пересоздания базы данных.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Команды отката -->
+        <section class="card" id="rollback-commands">
+            <h2>1. Основные команды отката</h2>
+
+            <p>Откатить последнюю миграцию:</p>
+            <pre><code class="language-bash">php artisan migrate:rollback</code></pre>
+
+            <p>Откатить 5 последних миграций:</p>
+            <pre><code class="language-bash">php artisan migrate:rollback --step=5</code></pre>
+
+            <p>Откатить вообще все миграции:</p>
+            <pre><code class="language-bash">php artisan migrate:reset</code></pre>
+
+            <p>Полностью удалить все таблицы и выполнить все миграции заново:</p>
+            <pre><code class="language-bash">php artisan migrate:fresh</code></pre>
+
+            <div class="note">
+                <b>Важно:</b> команда <code>migrate:fresh</code> удаляет все таблицы вместе с данными, поэтому используйте её только при разработке или тестировании.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

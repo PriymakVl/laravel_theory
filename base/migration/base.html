@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Порядок создания миграции</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Создание и запуск миграции</h1>
+            <p class="lead">Пошаговый порядок действий при работе с миграциями через Artisan.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Создание файла -->
+        <section class="card" id="make-migration">
+            <h2>1. Создать файл миграции</h2>
+            <p>Выполните следующую команду в консоли (терминале):</p>
+
+            <pre><code class="language-bash">php artisan make:migration create_posts_table</code></pre>
+
+            <ul>
+                <li>Файл создаётся в папке <code>database/migrations</code>.</li>
+                <li><code>create_posts_table</code> — название миграции (придумываем сами, обычно в формате <code>create_название_таблицы_table</code>).</li>
+            </ul>
+        </section>
+
+        <!-- 2. Код миграции -->
+        <section class="card" id="migration-methods">
+            <h2>2. Добавить код миграции</h2>
+            <p>В созданном файле нужно описать структуру таблицы внутри двух основных методов:</p>
+            <ul>
+                <li><code>up()</code> — выполняется при применении миграции (создание или изменение таблицы).</li>
+                <li><code>down()</code> — выполняется при откате миграции (отмена изменений, например удаление таблицы).</li>
+            </ul>
+        </section>
+
+        <!-- 3. Применение миграции -->
+        <section class="card" id="run-migration">
+            <h2>3. Применить миграцию</h2>
+            <p>Чтобы выполнить все новые миграции и создать таблицы в базе данных, запустите в консоли:</p>
+
+            <pre><code class="language-bash">php artisan migrate</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</body>
+
+</html>

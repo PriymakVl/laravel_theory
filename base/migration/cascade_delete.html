@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Каскадное удаление в миграциях</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Каскадное удаление</h1>
+            <p class="lead">Автоматическое удаление связанных записей с помощью внешнего ключа.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Настройка в миграции -->
+        <section class="card" id="cascade-setup">
+            <h2>1. Внешний ключ с cascadeOnDelete()</h2>
+            <p>Если нужно, чтобы при удалении рецепта автоматически удалялись все его ингредиенты, в таблице <code>ingredients</code> внешний ключ должен ссылаться на таблицу <code>recipes</code> с методом <code>cascadeOnDelete()</code>:</p>
+
+            <pre><code class="language-php">Schema::create('ingredients', function (Blueprint $table) {
+    $table->foreignId('recipe_id')
+        ->constrained('recipes')
+        ->cascadeOnDelete();
+});</code></pre>
+        </section>
+
+        <!-- 2. Как это работает -->
+        <section class="card" id="cascade-usage">
+            <h2>2. Результат при удалении записи</h2>
+            <p>Теперь при выполнении удаления родительской записи через Eloquent:</p>
+
+            <pre><code class="language-php">Recipe::find($id)->delete();</code></pre>
+
+            <div class="note">
+                База данных автоматически удалит все записи из таблицы <code>ingredients</code>, у которых <code>recipe_id</code> соответствует удалённому рецепту.
+            </div>
+        </section>
+
+    </main>
+
+   <!-- Prism.js Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
