@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Класс Seeder (основы)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Класс Seeder</h1>
+            <p class="lead">Заполнение базы данных начальными или тестовыми данными с помощью сидеров.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Назначение и создание -->
+        <section class="card" id="seeder-create">
+            <h2>1. Назначение и создание сидера</h2>
+            <p>Класс <strong>Seeder</strong> используется для заполнения базы данных начальными или тестовыми данными.</p>
+            <p>Для создания нового сидера выполните команду Artisan:</p>
+
+            <pre><code class="language-bash">php artisan make:seeder UserSeeder</code></pre>
+
+            <div class="note">
+                Эта команда автоматически создаст файл <code>UserSeeder.php</code> в директории <code>database/seeders</code>.
+            </div>
+        </section>
+
+        <!-- 2. Пример класса -->
+        <section class="card" id="seeder-example">
+            <h2>2. Пример класса UserSeeder</h2>
+            <p>В методе <code>run()</code> с помощью фасада <code>DB</code> можно добавить массив записей в нужную таблицу:</p>
+
+            <pre><code class="language-php">&lt;?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class UserSeeder extends Seeder
+{
+    public function run()
+    {
+        DB::table('users')->insert([
+            [
+                'name' => 'User 1',
+                'email' => 'test1@example.com',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'User 2',
+                'email' => 'test2@example.com',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+    }
+}</code></pre>
+
+            <div class="teacher">
+                <strong>Примечание:</strong> В таблице <code>users</code> поле <code>email</code> обычно имеет ограничение уникальности (<code>unique</code>), поэтому в примере для второго пользователя задан отдельный адрес <code>test2@example.com</code>.
+            </div>
+        </section>
+
+        <!-- 3. Запуск конкретного сидера -->
+        <section class="card" id="seeder-run">
+            <h2>3. Запуск конкретного сидера</h2>
+            <p>Чтобы выполнить только один конкретный класс сидера, передайте его имя в опции <code>--class</code>:</p>
+
+            <pre><code class="language-bash">php artisan db:seed --class=UserSeeder</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

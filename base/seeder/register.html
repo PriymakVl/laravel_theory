@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Регистрация Seeder</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Регистрация Seeder</h1>
+            <p class="lead">Подключение нескольких сидеров в <code>DatabaseSeeder</code> и их одновременный запуск.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Регистрация в DatabaseSeeder -->
+        <section class="card" id="seeder-register">
+            <h2>1. Регистрация классов Seeder</h2>
+            <p>Перед общим запуском всех классов seeder их необходимо зарегистрировать в файле <code>database/seeders/DatabaseSeeder.php</code> внутри метода <code>run()</code> с помощью метода <code>$this->call()</code>:</p>
+
+            <pre><code class="language-php">&lt;?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run()
+    {
+        $this->call([
+            UserSeeder::class,
+        ]);
+    }
+}</code></pre>
+
+            <div class="note">
+                В массив внутри <code>$this->call([...])</code> можно перечислить через запятую любое количество классов сидеров в том порядке, в котором они должны выполняться.
+            </div>
+        </section>
+
+        <!-- 2. Запуск всех сидеров -->
+        <section class="card" id="seeder-run-all">
+            <h2>2. Запуск всех зарегистрированных сидеров</h2>
+            <p>После регистрации выполните команду без дополнительных параметров — Laravel автоматически вызовет <code>DatabaseSeeder</code> и все подключённые в нём классы:</p>
+
+            <pre><code class="language-bash">php artisan db:seed</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
