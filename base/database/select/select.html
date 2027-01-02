@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Получение записей из базы</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Получение записей из базы</h1>
+            <p class="lead">Основные способы выборки данных с помощью Eloquent: получение всех записей, поиск по ID, фильтрация по условию и преобразование в массив.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Основные способы выборки -->
+        <section class="card" id="get-records">
+            <h2>1. Основные способы получения записей</h2>
+
+            <p>Получить все записи из таблицы:</p>
+            <pre><code class="language-php">$posts = Post::all();</code></pre>
+
+            <p>Получить одну запись по ID:</p>
+            <pre><code class="language-php">$post = Post::find(1);</code></pre>
+
+            <p>Получить несколько записей по условию:</p>
+            <pre><code class="language-php">$posts = Post::where('author_id', $authorId)->get();</code></pre>
+
+            <p>Получить одну запись по условию:</p>
+            <pre><code class="language-php">$user = User::where('email', 'test@example.com')->first();</code></pre>
+        </section>
+
+        <!-- 2. Преобразование в массив -->
+        <section class="card" id="to-array">
+            <h2>2. Преобразование результата в массив</h2>
+            <p>Метод <code>toArray()</code> возвращает ассоциативный массив вместо коллекции Eloquent:</p>
+
+            <pre><code class="language-php">$posts = Post::where('author_id', $authorId)->get()->toArray();</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

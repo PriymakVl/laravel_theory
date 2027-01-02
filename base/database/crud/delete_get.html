@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Удаление через метод GET</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Удаление через метод GET</h1>
+            <p class="lead">Почему удаление данных через GET-запрос считается неправильной практикой и как оно технически реализуется.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Почему это неправильная практика -->
+        <section class="card" id="warning">
+            <h2>1. Почему удаление через GET — неправильная практика</h2>
+            <div class="note">
+                <strong>Важно:</strong> В RESTful-подходе Laravel удаление через GET-запрос является неправильной практикой.
+            </div>
+            <ul style="margin-top: 16px;">
+                <li>Метод <code>GET</code> должен быть безопасным (не изменять данные на сервере).</li>
+                <li>Поисковые системы и кэш могут случайно перейти по такому URL и удалить ваши данные.</li>
+                <li>Laravel по умолчанию не разрешает удаление через <code>GET</code>.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Маршрут -->
+        <section class="card" id="route">
+            <h2>2. Маршрут</h2>
+            <pre><code class="language-php">Route::get('/products/delete/{id}', [ProductController::class, 'deleteViaGet'])
+    ->name('products.delete');</code></pre>
+        </section>
+
+        <!-- 3. Метод в контроллере -->
+        <section class="card" id="controller">
+            <h2>3. Метод в контроллере</h2>
+            <pre><code class="language-php">public function deleteViaGet($id)
+{
+    $product = Product::findOrFail($id);
+    $product->delete();
+
+    return redirect()
+        ->route('products.index')
+        ->with('success', 'Продукт удалён через GET');
+}</code></pre>
+        </section>
+
+        <!-- 4. Ссылка в шаблоне Blade -->
+        <section class="card" id="blade-link">
+            <h2>4. Ссылка в шаблоне Blade</h2>
+            <pre><code class="language-html">&lt;a href="{{ route('products.delete', $product->id) }}"
+   onclick="return confirm('Вы уверены, что хотите удалить этот продукт?')"
+   class="btn btn-danger"&gt;
+    Удалить
+&lt;/a&gt;</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

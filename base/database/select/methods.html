@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Метод select</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Метод <code>select</code></h1>
+            <p class="lead">Выбор конкретных столбцов при запросе к базе данных, использование псевдонимов, агрегатных функций, связей и <code>selectRaw</code>.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Использование метода select -->
+        <section class="card" id="select-usage">
+            <h2>1. Использование метода select</h2>
+            <p>Метод <code>select</code> позволяет указать, какие именно столбцы необходимо получить из таблицы:</p>
+
+            <pre><code class="language-php">$users = User::select('id', 'name', 'email')->get();
+
+// Можно использовать псевдонимы
+$users = User::select('id', 'name as username')->get();
+
+// Можно использовать для агрегатных функций
+$totalUsers = User::select(DB::raw('COUNT(*) as total_users'))->get();
+
+// Можно комбинировать со связями
+// Из таблицы posts будут получены только указанные столбцы
+$users = User::with('posts:id,title,user_id')->select('id', 'name')->get();
+
+// Для сложных выражений используется selectRaw
+$users = User::selectRaw('id, name, CONCAT(name, ", ", email) as full_info')->get();</code></pre>
+
+            <div class="note">
+                <strong>Примечание:</strong> в примерах кода исправлены мелкие опечатки с кавычками и пробелами из исходного документа (например, в <code>'email'</code>, <code>'posts:id,title,user_id'</code> и <code>selectRaw</code>), чтобы примеры корректно работали в PHP.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

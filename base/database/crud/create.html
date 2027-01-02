@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Метод create</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Метод create</h1>
+            <p class="lead">Быстрое создание и сохранение записи в базу данных без предварительного создания экземпляра модели.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Основные сведения -->
+        <section class="card" id="overview">
+            <h2>1. Особенности метода create()</h2>
+            <ul>
+                <li>Не требует ручного создания объекта модели через <code>new</code>.</li>
+                <li>В модели должен быть определён массив <code>$fillable</code>.</li>
+                <li>При успешном сохранении в базу метод возвращает созданный объект модели.</li>
+                <li>Если запись не может быть создана, будет выброшено исключение.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Модель -->
+        <section class="card" id="model">
+            <h2>2. Настройка модели</h2>
+            <pre><code class="language-php">class Product extends Model
+{
+    protected $fillable = ['name', 'price'];
+}</code></pre>
+        </section>
+
+        <!-- 3. Контроллер -->
+        <section class="card" id="controller">
+            <h2>3. Использование в контроллере</h2>
+            <pre><code class="language-php">public function store(Request $request)
+{
+    // Сохраняем данные в базу
+    $product = Product::create($request->all());
+}</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

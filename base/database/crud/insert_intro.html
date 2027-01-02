@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Добавление новой записи в базу</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Добавление новой записи в базу</h1>
+            <p class="lead">Сравнение двух основных способов работы с базой данных в Laravel: Eloquent ORM и Query Builder.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Введение -->
+        <section class="card" id="intro">
+            <h2>1. Способы сохранения данных</h2>
+            <p>В Laravel сохранить данные в базу можно с помощью <strong>Eloquent ORM</strong> или <strong>Query Builder</strong>.</p>
+        </section>
+
+        <!-- 2. Eloquent ORM -->
+        <section class="card" id="eloquent">
+            <h2>2. Eloquent ORM</h2>
+            <ul>
+                <li><strong>Eloquent ORM</strong> — это объектно-реляционное отображение (ORM), встроенное в Laravel, которое позволяет работать с базой данных через PHP-классы и объекты, а не через «сырые» SQL-запросы.</li>
+                <li>Eloquent ORM — это не отдельная библиотека, а встроенная часть Laravel.</li>
+            </ul>
+            <p style="margin-top: 16px;">Преимущества Eloquent ORM:</p>
+            <ul>
+                <li>Каждая таблица = одна модель (например, <code>Post</code> → <code>posts</code>).</li>
+                <li>Каждая строка в таблице = один объект.</li>
+                <li>Легко устанавливать связи между таблицами.</li>
+                <li>Защита от SQL-инъекций (при правильном использовании).</li>
+                <li>Удобно использовать в MVC-структуре Laravel.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Query Builder -->
+        <section class="card" id="query-builder">
+            <h2>3. Query Builder</h2>
+            <ul>
+                <li><strong>Query Builder (Конструктор запросов)</strong> — инструмент, который позволяет удобно и безопасно писать SQL-запросы к базе данных с помощью PHP-методов, а не «ручных» SQL-строк.</li>
+                <li>Работает без модели, в отличие от Eloquent.</li>
+                <li>Является низкоуровневым, но мощным инструментом для работы с БД.</li>
+                <li>Лучше подходит, когда нужны простые и быстрые запросы без моделей.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</body>
+
+</html>

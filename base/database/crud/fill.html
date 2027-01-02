@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Метод fill</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Метод fill</h1>
+            <p class="lead">Автоматическое заполнение полей модели из массива данных с использованием свойства <code>$fillable</code>.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Основные сведения -->
+        <section class="card" id="overview">
+            <h2>1. Особенности метода fill()</h2>
+            <ul>
+                <li>Используется для автоматического заполнения модели данными.</li>
+                <li>Для работы метода <code>fill()</code> в модели нужно определить массив <code>$fillable</code>.</li>
+                <li><code>$fillable</code> указывает, какие поля можно заполнять автоматически (массовое присваивание).</li>
+            </ul>
+        </section>
+
+        <!-- 2. Модель -->
+        <section class="card" id="model">
+            <h2>2. Настройка модели</h2>
+            <pre><code class="language-php">class Product extends Model
+{
+    protected $fillable = ['name', 'price'];
+}</code></pre>
+        </section>
+
+        <!-- 3. Контроллер -->
+        <section class="card" id="controller">
+            <h2>3. Использование в контроллере</h2>
+            <pre><code class="language-php">public function store(Request $request)
+{
+    $product = new Product();
+
+    // Заполняем модель данными
+    $product->fill($request->all());
+
+    // Сохраняем данные в базу
+    $product->save();
+}</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>

@@ -14,15 +14,16 @@
 <body>
     <header>
         <div class="wrap hero">
-            <h1>Laravel: подключение к базе данных</h1>
+            <h1>Laravel: Подключение к базе данных</h1>
+            <p class="lead">Настройка параметров соединения в файле окружения <code>.env</code>, проверка конфигурации и опциональная настройка <code>config/database.php</code>.</p>
         </div>
     </header>
 
     <main class="wrap">
 
-        <!-- 1. Настройка файла .env -->
+        <!-- 1. Настройка .env -->
         <section class="card" id="env-setup">
-            <h2>1. Настройка файла .env</h2>
+            <h2>1. Подключение к базе данных через .env</h2>
             <p>Для соединения с базой данных необходимо указать параметры подключения в файле <code>.env</code>:</p>
 
             <pre><code class="language-ini">DB_CONNECTION=mysql
@@ -32,43 +33,53 @@ DB_DATABASE=guestbook
 DB_USERNAME=root
 DB_PASSWORD=</code></pre>
 
-            <div class="teacher">
-                <b>Важно для OpenServer 6:</b> В параметре <code>DB_HOST</code> вместо <code>127.0.0.1</code> нужно указать имя модуля установленной версии СУБД, например: <code>DB_HOST=MySQL-8.2</code>.
+            <div class="note">
+                <strong>Важно для OpenServer 6:</strong> вместо <code>127.0.0.1</code> необходимо указывать имя/версию установленной СУБД, например: <code>DB_HOST=MySQL-8.2</code>.
             </div>
 
-            <p><strong>Расшифровка параметров:</strong></p>
+            <p style="margin-top: 16px;">Расшифровка параметров:</p>
             <ul>
-                <li><code>DB_CONNECTION</code> — тип СУБД (<code>mysql</code>, если используете MySQL).</li>
-                <li><code>DB_HOST</code> — <code>127.0.0.1</code> или <code>localhost</code> для стандартных локальных серверов (для OpenServer 6 — имя модуля).</li>
-                <li><code>DB_PORT</code> — <code>3306</code>, если используется стандартный порт MySQL.</li>
-                <li><code>DB_DATABASE</code> — имя базы данных (в данном случае <code>guestbook</code>).</li>
-                <li><code>DB_USERNAME</code> — имя пользователя MySQL (например, <code>root</code>).</li>
-                <li><code>DB_PASSWORD</code> — пароль пользователя MySQL (может быть пустым).</li>
+                <li><code>DB_CONNECTION</code> — драйвер базы данных (<code>mysql</code>, если используете MySQL);</li>
+                <li><code>DB_HOST</code> — адрес сервера базы данных (<code>127.0.0.1</code> или <code>localhost</code> для локальных серверов, либо версия СУБД для OpenServer 6);</li>
+                <li><code>DB_PORT</code> — порт подключения (<code>3306</code> для стандартного порта MySQL);</li>
+                <li><code>DB_DATABASE</code> — имя базы данных (в данном примере <code>guestbook</code>);</li>
+                <li><code>DB_USERNAME</code> — имя пользователя MySQL (например, <code>root</code>);</li>
+                <li><code>DB_PASSWORD</code> — пароль пользователя MySQL (может быть пустым на локальном сервере).</li>
             </ul>
         </section>
 
-        <!-- 2. Проверка конфигурации подключения -->
-        <section class="card" id="verify-connection">
+        <!-- 2. Проверка конфигурации -->
+        <section class="card" id="config-check">
             <h2>2. Проверка конфигурации подключения</h2>
-            <p>После изменения файла <code>.env</code> необходимо выполнить в консоли следующие команды:</p>
+            <p>После внесения изменений в файл <code>.env</code> выполните следующие команды в консоли:</p>
 
             <pre><code class="language-bash">php artisan config:clear
 php artisan migrate</code></pre>
 
             <ul>
-                <li><code>php artisan config:clear</code> — очищает кэш конфигураций, чтобы Laravel загрузил новые значения из <code>.env</code>.</li>
-                <li><code>php artisan migrate</code> — выполняет миграции и создаёт необходимые таблицы, если они определены в проекте.</li>
+                <li><code>php artisan config:clear</code> — очищает кэш конфигураций, чтобы Laravel загрузил новые значения из <code>.env</code>;</li>
+                <li><code>php artisan migrate</code> — выполняет миграции и создаёт необходимые таблицы, определённые в проекте.</li>
             </ul>
         </section>
 
-        <!-- 3. Опциональная настройка config/database.php -->
-        <section class="card" id="config-database">
-            <h2>3. Настройка файла config/database.php (опционально)</h2>
-            <p>В большинстве случаев достаточно изменить только файл <code>.env</code>.</p>
+        <!-- 3. Настройка config/database.php -->
+        <section class="card" id="database-config">
+            <h2>3. (Опционально) Настройка файла config/database.php</h2>
+            <p>В большинстве случаев достаточно отредактировать файл <code>.env</code>. Однако при необходимости параметры подключения можно явно указать в файле <code>config/database.php</code>:</p>
 
-            <div class="note">
-                <b>Совет:</b> При необходимости параметры подключения можно также явно указать непосредственно в файле <code>config/database.php</code>.
-            </div>
+            <pre><code class="language-php">'mysql' => [
+    'driver' => 'mysql',
+    'host' => env('DB_HOST', '127.0.0.1'),
+    'port' => env('DB_PORT', '3306'),
+    'database' => env('DB_DATABASE', 'guestbook'),
+    'username' => env('DB_USERNAME', 'root'),
+    'password' => env('DB_PASSWORD', 'secret'),
+    'charset' => 'utf8mb4',
+    'collation' => 'utf8mb4_unicode_ci',
+    'prefix' => '',
+    'strict' => true,
+    'engine' => null,
+],</code></pre>
         </section>
 
     </main>
@@ -77,6 +88,8 @@ php artisan migrate</code></pre>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-ini.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
 </body>
 
 </html>

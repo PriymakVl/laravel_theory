@@ -1,44 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../../css/style.css">
-    <title>Database Delete - Laravel</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Удаление записи (метод destroy)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
 </head>
+
 <body>
-    <div class="container">
-		<h1 class="text-center">Database Delete - Laravel</h1>
-        <div class="row">
-            <table class="table table-striped table-bordered table-hove">
-                <thead class="thead-dark">
-                    <tr>
-                        <th class="text-center">#</th>
-                        <th class="text-center">Name</th>
-                        <th class="text-center">Remark</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-						<tr>
-                            <td class="text-center">1</td>
-                            <td>
-                                <a href="https://drive.google.com/file/d/1mDjCrHXYk18tb-dS6OhKnrkC8G1PM61g/view?usp=sharing">Delete REST API</a>
-                            </td>
-                            <td>метод DELETE</td>
-                        </tr>
-						<tr>
-                            <td class="text-center">2</td>
-                            <td>
-                                <a href="https://drive.google.com/file/d/12eKlOkvzsZXOmPBw5lwKTahiljFShqHu/view?usp=sharing">Delete - Method GET</a>
-                            </td>
-                            <td>удаление с использованием метода GET</td>
-                        </tr>
-                    </tbody>
-                </thead>
-            </table>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Удаление записи (метод destroy)</h1>
+            <p class="lead">Ручной способ удаления записи, соответствующий REST-подходу без использования маршрута <code>Route::resource()</code>.</p>
         </div>
-    </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Основные сведения -->
+        <section class="card" id="overview">
+            <h2>1. Основные положения</h2>
+            <ul>
+                <li>Если используется ресурсный контроллер, то метод для удаления записи обычно называется <code>destroy</code>.</li>
+                <li>Данный подход является ручным, соответствует стандарту REST, но не требует регистрации маршрута через <code>Route::resource()</code>.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Маршрут -->
+        <section class="card" id="route">
+            <h2>2. Маршрут</h2>
+            <p>Для удаления записи регистрируется маршрут с HTTP-методом <code>DELETE</code>:</p>
+            <pre><code class="language-php">Route::delete('/products/{id}', [ProductController::class, 'destroy'])
+    ->name('products.destroy');</code></pre>
+        </section>
+
+        <!-- 3. Метод в контроллере -->
+        <section class="card" id="controller">
+            <h2>3. Метод в контроллере</h2>
+            <p>Контроллер находит запись по <code>$id</code> (или возвращает 404 при отсутствии), удаляет её и перенаправляет пользователя с flash-сообщением:</p>
+            <pre><code class="language-php">public function destroy($id)
+{
+    $product = Product::findOrFail($id);
+    $product->delete();
+
+    return redirect()
+        ->route('products.index')
+        ->with('success', 'Продукт удалён');
+}</code></pre>
+        </section>
+
+        <!-- 4. Форма удаления -->
+        <section class="card" id="blade-form">
+            <h2>4. Форма удаления (Blade-шаблон)</h2>
+            <p>Поскольку HTML-формы поддерживают только <code>GET</code> и <code>POST</code>, для отправки запроса <code>DELETE</code> используется директива <code>@method('DELETE')</code>:</p>
+            <pre><code class="language-html">&lt;form
+    action="{{ route('products.destroy', $product->id) }}"
+    method="POST"
+    onsubmit="return confirm('Удалить продукт?');"&gt;
+    @csrf
+    @method('DELETE')
+    &lt;button type="submit" class="btn btn-danger"&gt;Удалить&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
 </body>
+
 </html>

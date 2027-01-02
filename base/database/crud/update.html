@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel — Обновление записи (Update)</title>
+
+    <!-- Prism.js CSS (Тема Tomorrow Night) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="../../../css/theory.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap hero">
+            <h1>Laravel: Обновление записи (Update)</h1>
+            <p class="lead">Использование Route Model Binding и пользовательского класса валидации <code>ProductRequest</code> для обновления данных.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Основные сведения -->
+        <section class="card" id="overview">
+            <h2>1. Как работает обновление</h2>
+            <ul>
+                <li>Объект <code>$product</code> класса <code>Product</code> автоматически создаётся благодаря <strong>Route Model Binding</strong> в Laravel.</li>
+                <li>Если маршрут содержит <code>id</code> записи, соответствующий модели, Laravel автоматически загружает запись из базы данных.</li>
+                <li>Если запись найдена — передаёт её в метод контроллера; если нет — выдаёт ошибку <code>404</code>.</li>
+                <li>Класс <code>ProductRequest</code> — пользовательский класс для валидации данных, полученных из формы. Его метод <code>validated()</code> возвращает массив проверенных данных.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Маршрут -->
+        <section class="card" id="route">
+            <h2>2. Маршрут</h2>
+            <pre><code class="language-php">Route::post('/product/update/{product}', [ProductController::class, 'update'])
+    ->name('product.update');</code></pre>
+            <div class="note">
+                <strong>Примечание:</strong> Чтобы Route Model Binding сработал автоматически, имя параметра в маршруте (<code>{product}</code>) должно совпадать с именем переменной в методе контроллера (<code>$product</code>).
+            </div>
+        </section>
+
+        <!-- 3. Метод контроллера -->
+        <section class="card" id="controller">
+            <h2>3. Метод контроллера</h2>
+            <pre><code class="language-php">public function update(ProductRequest $request, Product $product)
+{
+    // Данные после валидации
+    $validated = $request->validated();
+
+    // Обновление продукта
+    $product->update($validated);
+}</code></pre>
+
+            <p style="margin-top: 16px;">Также для обновления можно использовать связку методов <code>fill()</code> и <code>save()</code>:</p>
+            <pre><code class="language-php">$product->fill($validated)->save();</code></pre>
+        </section>
+
+    </main>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+</body>
+
+</html>
